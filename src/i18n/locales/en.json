@@ -67,11 +67,11 @@
     "unsaved_changes_message": "You have unsaved changes. Leaving now will discard them. Do you want to leave?"
   },
   "title": {
-    "login": "CLI Proxy API Management Center",
-    "abbr": "CPAMC"
+    "login": "SubProDao Console",
+    "abbr": "SPD"
   },
   "splash": {
-    "title": "CLI Proxy API",
+    "title": "SubProDao",
     "subtitle": "Management Center"
   },
   "login": {
@@ -96,8 +96,8 @@
     "error_timeout": "Connection timed out, server not responding",
     "error_unauthorized": "Authentication failed, management key is missing or invalid",
     "error_forbidden": "Access denied, remote management is disabled, the management key is not configured, or this IP is temporarily banned",
-    "error_not_found": "v8 Management API not found. Check the server address and upgrade CLIProxyAPI to v8 or later; v0 is not supported.",
-    "error_legacy_backend": "This backend accepts v0 Management API but does not provide v8. Upgrade CLIProxyAPI to v8 or later to use this management page.",
+    "error_not_found": "v8 Management API not found. Check the server address and upgrade SubProDao to v8 or later; v0 is not supported.",
+    "error_legacy_backend": "This backend accepts v0 Management API but does not provide v8. Upgrade SubProDao to v8 or later to use this management page.",
     "error_server": "Backend failed while handling the management request, check the server logs",
     "error_cors": "Cross-origin request blocked, please check server configuration",
     "error_ssl": "SSL/TLS certificate verification failed"
@@ -361,7 +361,7 @@
     "models_empty": "No available models for this credential",
     "models_empty_desc": "This credential may not be loaded by the server yet, or no models are bound to it.",
     "models_unsupported": "This feature is not supported in the current version",
-    "models_unsupported_desc": "Please update CLI Proxy API to the latest version and try again",
+    "models_unsupported_desc": "Please update SubProDao to the latest version and try again",
     "models_excluded_badge": "Disabled",
     "models_excluded_hint": "This OAuth model is disabled",
     "status_toggle_label": "Enabled",
@@ -743,8 +743,8 @@
     "no_models": "No disabled models configured",
     "list_empty_all": "No disabled models yet. Pick a provider to get started.",
     "upgrade_required": "Current CPA version does not support OAuth model disablement. Please upgrade.",
-    "upgrade_required_title": "Please upgrade CLI Proxy API",
-    "upgrade_required_desc": "The current server version does not support fetching OAuth model disablement. Please upgrade to the latest CPA (CLI Proxy API) version and try again."
+    "upgrade_required_title": "Please upgrade SubProDao",
+    "upgrade_required_desc": "The current server version does not support fetching OAuth model disablement. Please upgrade to the latest CPA (SubProDao) version and try again."
   },
   "excluded_models": {
     "trigger_summary": "{{excluded}} excluded · {{available}} available",
@@ -822,9 +822,9 @@
     "diagram_tap_hint": "On touch devices: tap a source model, then tap an alias to link.",
     "view_mode_diagram": "Diagram",
     "view_mode_list": "List",
-    "upgrade_required": "This feature requires a newer CLI Proxy API (CPA) version. Please upgrade.",
-    "upgrade_required_title": "Please upgrade CLI Proxy API",
-    "upgrade_required_desc": "The current server does not support the OAuth model aliases API. Please upgrade to the latest CLI Proxy API (CPA) version."
+    "upgrade_required": "This feature requires a newer SubProDao (CPA) version. Please upgrade.",
+    "upgrade_required_title": "Please upgrade SubProDao",
+    "upgrade_required_desc": "The current server does not support the OAuth model aliases API. Please upgrade to the latest SubProDao (CPA) version."
   },
   "model_rules": {
     "section_label": "Model rules",
@@ -975,7 +975,7 @@
     "oauth_callback_required": "Please paste the full redirect URL first.",
     "oauth_callback_success": "Callback URL submitted. Continue waiting for authentication.",
     "oauth_callback_error": "Failed to submit callback URL:",
-    "oauth_callback_upgrade_hint": "Please update CLI Proxy API or check the connection.",
+    "oauth_callback_upgrade_hint": "Please update SubProDao or check the connection.",
     "oauth_callback_status_success": "Callback URL submitted, waiting for authentication...",
     "oauth_callback_status_error": "Callback URL submission failed:",
     "missing_state": "Unable to retrieve authentication state parameter",
@@ -1903,7 +1903,7 @@
     "description_show_more": "Show more",
     "description_show_less": "Show less",
     "source_name": "Source: {{source}}",
-    "cli_proxy_api_source": "CLIProxyAPI source",
+    "cli_proxy_api_source": "SubProDao source",
     "refresh": "Refresh",
     "retry": "Retry",
     "load_failed": "Failed to load the plugin store",
@@ -1990,7 +1990,7 @@
     "models_catalog_refresh_success": "Model catalog updated.",
     "models_catalog_refresh_failed": "Model catalog update failed",
     "title": "Management Center Info",
-    "about_title": "CLI Proxy API Management Center",
+    "about_title": "SubProDao Console",
     "models_title": "Available Models",
     "models_desc": "Click “Refresh list” to see the latest available models. If a new model is missing, try “Update model catalog”.",
     "models_loading": "Loading available models...",
@@ -2060,7 +2060,7 @@
     "auth_files_count": "Authentication files: {{count}}"
   },
   "footer": {
-    "api_version": "CLI Proxy API Version",
+    "api_version": "SubProDao Version",
     "build_date": "Build Time",
     "version": "Management UI Version"
   },

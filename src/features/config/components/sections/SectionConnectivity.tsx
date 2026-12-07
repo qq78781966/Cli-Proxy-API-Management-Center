@@ -189,7 +189,7 @@ export function SectionConnectivity({
               fieldId="rmPanelRepo"
               size="lg"
               label={t('config_management.visual.sections.remote.panel_repo')}
-              placeholder="https://github.com/router-for-me/Cli-Proxy-API-Management-Center"
+              placeholder="https://github.com/qq78781966/SPD-SubProDao-Panel"
               value={values.rmPanelRepo}
               onChange={(rmPanelRepo) => onChange({ rmPanelRepo })}
               disabled={disabled}

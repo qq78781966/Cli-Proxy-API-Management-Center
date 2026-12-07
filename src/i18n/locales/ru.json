@@ -67,11 +67,11 @@
     "unsaved_changes_message": "У вас есть несохранённые изменения. Если вы уйдёте, они будут потеряны. Выйти?"
   },
   "title": {
-    "login": "Центр управления CLI Proxy API",
-    "abbr": "CPAMC"
+    "login": "Центр управления SubProDao",
+    "abbr": "SPD"
   },
   "splash": {
-    "title": "CLI Proxy API",
+    "title": "SubProDao",
     "subtitle": "Центр управления"
   },
   "login": {
@@ -96,8 +96,8 @@
     "error_timeout": "Время ожидания истекло, сервер не отвечает",
     "error_unauthorized": "Аутентификация не удалась, ключ управления отсутствует или неверен",
     "error_forbidden": "Доступ запрещён: удалённое управление отключено, ключ управления не настроен или IP временно заблокирован",
-    "error_not_found": "Management API v8 не найден. Проверьте адрес сервера и обновите CLIProxyAPI до v8 или новее; API v0 не поддерживается.",
-    "error_legacy_backend": "Этот сервер поддерживает Management API v0, но не v8. Обновите CLIProxyAPI до v8 или новее, чтобы использовать эту страницу управления.",
+    "error_not_found": "Management API v8 не найден. Проверьте адрес сервера и обновите SubProDao до v8 или новее; API v0 не поддерживается.",
+    "error_legacy_backend": "Этот сервер поддерживает Management API v0, но не v8. Обновите SubProDao до v8 или новее, чтобы использовать эту страницу управления.",
     "error_server": "Backend не смог обработать запрос управления, проверьте журналы сервера",
     "error_cors": "Блокировка CORS, проверьте конфигурацию сервера",
     "error_ssl": "Ошибка проверки SSL/TLS сертификата"
@@ -365,7 +365,7 @@
     "models_empty": "Для этих учётных данных нет доступных моделей",
     "models_empty_desc": "Возможно, учётные данные ещё не загружены сервером или к ним не привязаны модели.",
     "models_unsupported": "Функция не поддерживается в текущей версии",
-    "models_unsupported_desc": "Обновите CLI Proxy API до последней версии и повторите попытку",
+    "models_unsupported_desc": "Обновите SubProDao до последней версии и повторите попытку",
     "models_excluded_badge": "Отключена",
     "models_excluded_hint": "Эта OAuth-модель отключена",
     "status_toggle_label": "Включено",
@@ -747,8 +747,8 @@
     "no_models": "Отключаемые модели не настроены",
     "list_empty_all": "Отключённых моделей пока нет. Выберите провайдера, чтобы начать.",
     "upgrade_required": "Текущая версия CPA не поддерживает отключение OAuth-моделей. Пожалуйста, обновите систему.",
-    "upgrade_required_title": "Пожалуйста, обновите CLI Proxy API",
-    "upgrade_required_desc": "Текущая версия сервера не поддерживает получение отключения OAuth-моделей. Обновите CPA (CLI Proxy API) до последней версии и повторите попытку."
+    "upgrade_required_title": "Пожалуйста, обновите SubProDao",
+    "upgrade_required_desc": "Текущая версия сервера не поддерживает получение отключения OAuth-моделей. Обновите CPA (SubProDao) до последней версии и повторите попытку."
   },
   "excluded_models": {
     "trigger_summary": "Исключено: {{excluded}} · доступно: {{available}}",
@@ -826,9 +826,9 @@
     "diagram_tap_hint": "На сенсорных устройствах: коснитесь исходной модели, затем псевдонима для связывания.",
     "view_mode_diagram": "Диаграмма",
     "view_mode_list": "Список",
-    "upgrade_required": "Эта функция требует более новой версии CLI Proxy API (CPA). Обновите систему.",
-    "upgrade_required_title": "Пожалуйста, обновите CLI Proxy API",
-    "upgrade_required_desc": "Текущая версия сервера не поддерживает API псевдонимов моделей OAuth. Обновите CLI Proxy API (CPA) до последней версии."
+    "upgrade_required": "Эта функция требует более новой версии SubProDao (CPA). Обновите систему.",
+    "upgrade_required_title": "Пожалуйста, обновите SubProDao",
+    "upgrade_required_desc": "Текущая версия сервера не поддерживает API псевдонимов моделей OAuth. Обновите SubProDao (CPA) до последней версии."
   },
   "model_rules": {
     "section_label": "Правила моделей",
@@ -989,7 +989,7 @@
     "oauth_callback_required": "Сначала вставьте полный URL перенаправления.",
     "oauth_callback_success": "Callback URL отправлен. Продолжайте ожидать аутентификацию.",
     "oauth_callback_error": "Не удалось отправить Callback URL:",
-    "oauth_callback_upgrade_hint": "Обновите CLI Proxy API или проверьте подключение.",
+    "oauth_callback_upgrade_hint": "Обновите SubProDao или проверьте подключение.",
     "oauth_callback_status_success": "Callback URL отправлен, ожидаем аутентификацию...",
     "oauth_callback_status_error": "Не удалось отправить Callback URL:",
     "missing_state": "Не удалось получить параметр состояния аутентификации",
@@ -1917,7 +1917,7 @@
     "description_show_more": "Показать больше",
     "description_show_less": "Свернуть",
     "source_name": "Источник: {{source}}",
-    "cli_proxy_api_source": "Источник CLIProxyAPI",
+    "cli_proxy_api_source": "Источник SubProDao",
     "refresh": "Обновить",
     "retry": "Повторить",
     "load_failed": "Не удалось загрузить магазин плагинов",
@@ -2004,7 +2004,7 @@
     "models_catalog_refresh_success": "Каталог моделей обновлён.",
     "models_catalog_refresh_failed": "Не удалось обновить каталог моделей",
     "title": "Информация о центре управления",
-    "about_title": "CLI Proxy API Management Center",
+    "about_title": "SubProDao Console",
     "models_title": "Доступные модели",
     "models_desc": "Нажмите «Обновить список», чтобы увидеть актуальные доступные модели. Если новой модели нет в списке, попробуйте «Обновить каталог моделей».",
     "models_loading": "Загрузка доступных моделей...",
@@ -2074,7 +2074,7 @@
     "auth_files_count": "Файлов аутентификации: {{count}}"
   },
   "footer": {
-    "api_version": "Версия CLI Proxy API",
+    "api_version": "Версия SubProDao",
     "build_date": "Время сборки",
     "version": "Версия интерфейса управления"
   },

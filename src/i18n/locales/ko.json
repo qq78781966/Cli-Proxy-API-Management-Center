@@ -67,11 +67,11 @@
     "unsaved_changes_message": "저장되지 않은 변경 사항이 있습니다. 지금 나가면 변경 사항이 삭제됩니다. 나가시겠습니까?"
   },
   "title": {
-    "login": "CLI Proxy API 관리 센터",
-    "abbr": "CPAMC"
+    "login": "SubProDao 관리 센터",
+    "abbr": "SPD"
   },
   "splash": {
-    "title": "CLI Proxy API",
+    "title": "SubProDao",
     "subtitle": "관리 센터"
   },
   "login": {
@@ -96,8 +96,8 @@
     "error_timeout": "연결 시간이 초과되었습니다. 서버가 응답하지 않습니다",
     "error_unauthorized": "인증에 실패했습니다. 관리 키가 없거나 유효하지 않습니다",
     "error_forbidden": "접근이 거부되었습니다. 원격 관리가 비활성화되었거나, 관리 키가 설정되지 않았거나, 이 IP가 일시적으로 차단되었습니다",
-    "error_not_found": "v8 관리 API를 찾을 수 없습니다. 서버 주소를 확인하고 CLIProxyAPI를 v8 이상으로 업그레이드하세요. v0은 지원되지 않습니다.",
-    "error_legacy_backend": "이 백엔드는 v0 관리 API를 허용하지만 v8을 제공하지 않습니다. 이 관리 페이지를 사용하려면 CLIProxyAPI를 v8 이상으로 업그레이드하세요.",
+    "error_not_found": "v8 관리 API를 찾을 수 없습니다. 서버 주소를 확인하고 SubProDao를 v8 이상으로 업그레이드하세요. v0은 지원되지 않습니다.",
+    "error_legacy_backend": "이 백엔드는 v0 관리 API를 허용하지만 v8을 제공하지 않습니다. 이 관리 페이지를 사용하려면 SubProDao를 v8 이상으로 업그레이드하세요.",
     "error_server": "백엔드에서 관리 요청을 처리하는 동안 오류가 발생했습니다. 서버 로그를 확인하세요",
     "error_cors": "교차 출처 요청(CORS)이 차단되었습니다. 서버 설정을 확인하세요",
     "error_ssl": "SSL/TLS 인증서 확인에 실패했습니다"
@@ -361,7 +361,7 @@
     "models_empty": "이 자격 증명에 사용 가능한 모델이 없습니다",
     "models_empty_desc": "서버에서 아직 이 자격 증명을 로드하지 않았거나 연결된 모델이 없을 수 있습니다.",
     "models_unsupported": "현재 버전에서는 이 기능을 지원하지 않습니다",
-    "models_unsupported_desc": "CLI Proxy API를 최신 버전으로 업데이트한 후 다시 시도하세요",
+    "models_unsupported_desc": "SubProDao를 최신 버전으로 업데이트한 후 다시 시도하세요",
     "models_excluded_badge": "비활성화됨",
     "models_excluded_hint": "이 OAuth 모델은 비활성화되어 있습니다",
     "status_toggle_label": "활성화",
@@ -743,8 +743,8 @@
     "no_models": "비활성화된 모델이 설정되지 않았습니다.",
     "list_empty_all": "아직 비활성화된 모델이 없습니다. 공급자를 선택해 시작하세요.",
     "upgrade_required": "현재 CPA 버전에서는 OAuth 모델 비활성화를 지원하지 않습니다. 업그레이드하세요.",
-    "upgrade_required_title": "CLI Proxy API를 업그레이드하세요",
-    "upgrade_required_desc": "현재 서버 버전은 OAuth 모델 비활성화 조회를 지원하지 않습니다. 최신 CPA(CLI Proxy API) 버전으로 업그레이드한 후 다시 시도하세요."
+    "upgrade_required_title": "SubProDao를 업그레이드하세요",
+    "upgrade_required_desc": "현재 서버 버전은 OAuth 모델 비활성화 조회를 지원하지 않습니다. 최신 CPA(SubProDao) 버전으로 업그레이드한 후 다시 시도하세요."
   },
   "excluded_models": {
     "trigger_summary": "{{excluded}}개 제외됨 · {{available}}개 사용 가능",
@@ -822,9 +822,9 @@
     "diagram_tap_hint": "터치 기기: 원본 모델을 탭한 후 별칭을 탭하여 연결하세요.",
     "view_mode_diagram": "다이어그램",
     "view_mode_list": "목록",
-    "upgrade_required": "이 기능은 최신 버전의 CLI Proxy API(CPA)가 필요합니다. 업그레이드하세요.",
-    "upgrade_required_title": "CLI Proxy API를 업그레이드하세요",
-    "upgrade_required_desc": "현재 서버는 OAuth 모델 별칭 API를 지원하지 않습니다. 최신 버전의 CLI Proxy API(CPA)로 업그레이드하세요."
+    "upgrade_required": "이 기능은 최신 버전의 SubProDao(CPA)가 필요합니다. 업그레이드하세요.",
+    "upgrade_required_title": "SubProDao를 업그레이드하세요",
+    "upgrade_required_desc": "현재 서버는 OAuth 모델 별칭 API를 지원하지 않습니다. 최신 버전의 SubProDao(CPA)로 업그레이드하세요."
   },
   "model_rules": {
     "section_label": "모델 규칙",
@@ -975,7 +975,7 @@
     "oauth_callback_required": "먼저 전체 리디렉션 URL을 붙여넣으세요.",
     "oauth_callback_success": "콜백 URL이 제출되었습니다. 계속해서 인증을 기다려 주세요.",
     "oauth_callback_error": "콜백 URL 제출 실패:",
-    "oauth_callback_upgrade_hint": "CLI Proxy API를 업데이트하거나 연결을 확인하세요.",
+    "oauth_callback_upgrade_hint": "SubProDao를 업데이트하거나 연결을 확인하세요.",
     "oauth_callback_status_success": "콜백 URL이 제출되었습니다. 인증 대기 중...",
     "oauth_callback_status_error": "콜백 URL 제출 실패:",
     "missing_state": "인증 상태 매개변수를 가져올 수 없습니다",
@@ -1903,7 +1903,7 @@
     "description_show_more": "더 보기",
     "description_show_less": "간략히 보기",
     "source_name": "소스: {{source}}",
-    "cli_proxy_api_source": "CLIProxyAPI 소스",
+    "cli_proxy_api_source": "SubProDao 소스",
     "refresh": "새로 고침",
     "retry": "재시도",
     "load_failed": "플러그인 스토어를 불러오지 못했습니다",
@@ -1990,7 +1990,7 @@
     "models_catalog_refresh_success": "모델 카탈로그가 업데이트되었습니다.",
     "models_catalog_refresh_failed": "모델 카탈로그 업데이트 실패",
     "title": "관리 센터 정보",
-    "about_title": "CLI Proxy API 관리 센터",
+    "about_title": "SubProDao 관리 센터",
     "models_title": "사용 가능한 모델",
     "models_desc": "“목록 새로고침”을 눌러 최신 사용 가능한 모델을 확인하세요. 새 모델이 보이지 않으면 “모델 카탈로그 업데이트”를 시도하세요.",
     "models_loading": "사용 가능한 모델을 불러오는 중...",
@@ -2060,7 +2060,7 @@
     "auth_files_count": "인증 파일: {{count}}개"
   },
   "footer": {
-    "api_version": "CLI Proxy API 버전",
+    "api_version": "SubProDao 버전",
     "build_date": "빌드 시간",
     "version": "관리 UI 버전"
   },

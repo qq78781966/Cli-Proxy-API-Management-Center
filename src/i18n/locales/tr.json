@@ -67,11 +67,11 @@
     "unsaved_changes_message": "Kaydedilmemiş Değişiklikler Var. Şimdi Ayrılırsan Bunlar Silinir. Ayrılmak İstiyor Musun?"
   },
   "title": {
-    "login": "CLIProxyAPI Yönetim Merkezi",
-    "abbr": "CPAMC"
+    "login": "SubProDao Yönetim Merkezi",
+    "abbr": "SPD"
   },
   "splash": {
-    "title": "CLIProxyAPI",
+    "title": "SubProDao",
     "subtitle": "Yönetim Merkezi"
   },
   "login": {
@@ -96,8 +96,8 @@
     "error_timeout": "Bağlantı Zaman Aşımına Uğradı. Sunucu Yanıt Vermiyor",
     "error_unauthorized": "Kimlik Doğrulama Başarısız. Yönetim Anahtarı Eksik veya Geçersiz",
     "error_forbidden": "Erişim Reddedildi. Uzak Yönetim Kapalı, Yönetim Anahtarı Yapılandırılmamış veya Bu IP Geçici Olarak Yasaklı",
-    "error_not_found": "v8 Management API Bulunamadı. Sunucu Adresini Kontrol Et ve CLIProxyAPI Sürümünü v8 veya Sonrasına Yükselt. v0 Desteklenmiyor.",
-    "error_legacy_backend": "Bu Arka Uç v0 Management API Kabul Ediyor ama v8 Sunmuyor. Bu Yönetim Sayfasını Kullanmak için CLIProxyAPI Sürümünü v8 veya Sonrasına Yükselt.",
+    "error_not_found": "v8 Management API Bulunamadı. Sunucu Adresini Kontrol Et ve SubProDao Sürümünü v8 veya Sonrasına Yükselt. v0 Desteklenmiyor.",
+    "error_legacy_backend": "Bu Arka Uç v0 Management API Kabul Ediyor ama v8 Sunmuyor. Bu Yönetim Sayfasını Kullanmak için SubProDao Sürümünü v8 veya Sonrasına Yükselt.",
     "error_server": "Arka Uç Yönetim İsteğini İşlerken Başarısız Oldu. Sunucu Günlüklerini Kontrol Et",
     "error_cors": "Çapraz Kökenli İstek Engellendi. Sunucu Yapılandırmasını Kontrol Et",
     "error_ssl": "SSL/TLS Sertifika Doğrulaması Başarısız"
@@ -361,7 +361,7 @@
     "models_empty": "Bu Kimlik Bilgisi için Kullanılabilir Model Yok",
     "models_empty_desc": "Bu Kimlik Bilgisi Sunucu Tarafından Henüz Yüklenmemiş Olabilir veya Buna Bağlı Model Yoktur.",
     "models_unsupported": "Bu Özellik Geçerli Sürümde Desteklenmiyor",
-    "models_unsupported_desc": "CLIProxyAPI Sürümünü En Sona Güncelle ve Yeniden Dene",
+    "models_unsupported_desc": "SubProDao Sürümünü En Sona Güncelle ve Yeniden Dene",
     "models_excluded_badge": "Devre Dışı",
     "models_excluded_hint": "Bu OAuth Modeli Devre Dışı",
     "status_toggle_label": "Etkin",
@@ -743,8 +743,8 @@
     "no_models": "Yapılandırılmış Devre Dışı Model Yok",
     "list_empty_all": "Henüz Devre Dışı Model Yok. Başlamak için Bir Sağlayıcı Seç.",
     "upgrade_required": "Geçerli CPA Sürümü OAuth Model Devre Dışı Bırakmayı Desteklemiyor. Lütfen Yükselt.",
-    "upgrade_required_title": "Lütfen CLIProxyAPI Sürümünü Yükselt",
-    "upgrade_required_desc": "Geçerli Sunucu Sürümü OAuth Model Devre Dışı Bırakmayı Getirmeyi Desteklemiyor. En Son CPA (CLIProxyAPI) Sürümüne Yükselt ve Yeniden Dene."
+    "upgrade_required_title": "Lütfen SubProDao Sürümünü Yükselt",
+    "upgrade_required_desc": "Geçerli Sunucu Sürümü OAuth Model Devre Dışı Bırakmayı Getirmeyi Desteklemiyor. En Son CPA (SubProDao) Sürümüne Yükselt ve Yeniden Dene."
   },
   "excluded_models": {
     "trigger_summary": "{{excluded}} Hariç · {{available}} Kullanılabilir",
@@ -822,9 +822,9 @@
     "diagram_tap_hint": "Dokunmatik Aygıtlarda: Bir Kaynak Modele Dokun, Sonra Bağlamak için Bir Takma Ada Dokun.",
     "view_mode_diagram": "Diyagram",
     "view_mode_list": "Liste",
-    "upgrade_required": "Bu Özellik Daha Yeni Bir CLIProxyAPI (CPA) Sürümü Gerektirir. Lütfen Yükselt.",
-    "upgrade_required_title": "Lütfen CLIProxyAPI Sürümünü Yükselt",
-    "upgrade_required_desc": "Geçerli Sunucu OAuth Model Takma Adları API Değerini Desteklemiyor. En Son CLIProxyAPI (CPA) Sürümüne Yükselt."
+    "upgrade_required": "Bu Özellik Daha Yeni Bir SubProDao (CPA) Sürümü Gerektirir. Lütfen Yükselt.",
+    "upgrade_required_title": "Lütfen SubProDao Sürümünü Yükselt",
+    "upgrade_required_desc": "Geçerli Sunucu OAuth Model Takma Adları API Değerini Desteklemiyor. En Son SubProDao (CPA) Sürümüne Yükselt."
   },
   "model_rules": {
     "section_label": "Model Kuralları",
@@ -975,7 +975,7 @@
     "oauth_callback_required": "Lütfen Önce Tam Yönlendirme URL Değerini Yapıştır.",
     "oauth_callback_success": "Geri Çağrı URL'si Gönderildi. Kimlik Doğrulamayı Beklemeye Devam Et.",
     "oauth_callback_error": "Geri Çağrı URL'si Gönderilemedi:",
-    "oauth_callback_upgrade_hint": "CLIProxyAPI Sürümünü Güncelle veya Bağlantıyı Kontrol Et.",
+    "oauth_callback_upgrade_hint": "SubProDao Sürümünü Güncelle veya Bağlantıyı Kontrol Et.",
     "oauth_callback_status_success": "Geri Çağrı URL'si Gönderildi. Kimlik Doğrulama Bekleniyor...",
     "oauth_callback_status_error": "Geri Çağrı URL Gönderimi Başarısız:",
     "missing_state": "Kimlik Doğrulama state Parametresi Alınamadı",
@@ -1903,7 +1903,7 @@
     "description_show_more": "Daha Fazla Göster",
     "description_show_less": "Daha Az Göster",
     "source_name": "Kaynak: {{source}}",
-    "cli_proxy_api_source": "CLIProxyAPI Kaynağı",
+    "cli_proxy_api_source": "SubProDao Kaynağı",
     "refresh": "Yenile",
     "retry": "Yeniden Dene",
     "load_failed": "Eklenti Mağazası Yüklenemedi",
@@ -1990,7 +1990,7 @@
     "models_catalog_refresh_success": "Model kataloğu güncellendi.",
     "models_catalog_refresh_failed": "Model kataloğu güncellenemedi",
     "title": "Yönetim Merkezi Bilgisi",
-    "about_title": "CLIProxyAPI Yönetim Merkezi",
+    "about_title": "SubProDao Yönetim Merkezi",
     "models_title": "Kullanılabilir Modeller",
     "models_desc": "“Listeyi yenile”ye tıklayarak güncel kullanılabilir modelleri görüntüleyin. Yeni bir model görünmüyorsa “Model kataloğunu güncelle”yi deneyin.",
     "models_loading": "Kullanılabilir Modeller Yükleniyor...",
@@ -2060,7 +2060,7 @@
     "auth_files_count": "Kimlik Doğrulama Dosyaları: {{count}}"
   },
   "footer": {
-    "api_version": "CLIProxyAPI Sürümü",
+    "api_version": "SubProDao Sürümü",
     "build_date": "Derleme Zamanı",
     "version": "Yönetim Arayüzü Sürümü"
   },

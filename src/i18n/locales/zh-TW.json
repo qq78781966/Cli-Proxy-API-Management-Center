@@ -48,7 +48,7 @@
     "alias": "別名",
     "failure": "失敗",
     "unknown_error": "未知錯誤",
-    "quota_update_required": "請更新 CLI Proxy API 版本",
+    "quota_update_required": "請更新 SubProDao 版本",
     "quota_check_credential": "請檢查憑證狀態",
     "copy": "複製",
     "expand": "展開",
@@ -67,11 +67,11 @@
     "unsaved_changes_message": "你有未儲存的變更，離開後將遺失這些變更。確定要離開嗎？"
   },
   "title": {
-    "login": "CLI Proxy API Management Center",
-    "abbr": "CPAMC"
+    "login": "SubProDao Console",
+    "abbr": "SPD"
   },
   "splash": {
-    "title": "CLI Proxy API",
+    "title": "SubProDao",
     "subtitle": "管理中心"
   },
   "login": {
@@ -96,8 +96,8 @@
     "error_timeout": "連線逾時，伺服器無回應",
     "error_unauthorized": "驗證失敗，管理金鑰缺失或無效",
     "error_forbidden": "存取被拒絕，遠端管理未啟用、管理金鑰未設定或 IP 被暫時封鎖",
-    "error_not_found": "找不到 v8 Management API，請檢查服務位址並將 CLIProxyAPI 升級至 v8 或更新版本；不再支援 v0 介面。",
-    "error_legacy_backend": "目前後端可使用 v0 管理介面，但不支援 v8。請將 CLIProxyAPI 升級至 v8 或更新版本後再使用此管理頁面。",
+    "error_not_found": "找不到 v8 Management API，請檢查服務位址並將 SubProDao 升級至 v8 或更新版本；不再支援 v0 介面。",
+    "error_legacy_backend": "目前後端可使用 v0 管理介面，但不支援 v8。請將 SubProDao 升級至 v8 或更新版本後再使用此管理頁面。",
     "error_server": "後端處理管理介面時發生錯誤，請查看服務日誌",
     "error_cors": "跨域請求被阻擋，請檢查伺服器設定",
     "error_ssl": "SSL/TLS 憑證驗證失敗"
@@ -359,7 +359,7 @@
     "models_empty": "該憑證暫無可用模型",
     "models_empty_desc": "該驗證憑證可能尚未被伺服器載入或沒有綁定任何模型",
     "models_unsupported": "目前版本不支援此功能",
-    "models_unsupported_desc": "請更新 CLI Proxy API 到最新版本後重試",
+    "models_unsupported_desc": "請更新 SubProDao 到最新版本後重試",
     "models_excluded_badge": "已排除",
     "models_excluded_hint": "此 OAuth 模型已被排除",
     "status_toggle_label": "啟用",
@@ -658,7 +658,7 @@
     "loading": "正在載入配額…",
     "load_failed": "配額取得失敗：{{message}}",
     "missing_auth_index": "驗證檔案缺少 auth_index",
-    "probe_unsupported": "目前 CLI Proxy API 版本不支援查詢插件配額",
+    "probe_unsupported": "目前 SubProDao 版本不支援查詢插件配額",
     "plugin_not_found": "找不到為 {{provider}} 提供配額查詢的已啟用插件",
     "empty_data": "暫無可用配額資料",
     "plan_label": "方案",
@@ -740,9 +740,9 @@
     "save_failed": "更新排除模型失敗",
     "no_models": "未設定排除模型",
     "list_empty_all": "還沒有排除模型，選擇一個供應商開始設定。",
-    "upgrade_required": "目前 CLI Proxy API 版本不支援排除 OAuth 模型，請升級",
-    "upgrade_required_title": "需要升級 CLI Proxy API",
-    "upgrade_required_desc": "請升級到最新版 CLI Proxy API 後重試。"
+    "upgrade_required": "目前 SubProDao 版本不支援排除 OAuth 模型，請升級",
+    "upgrade_required_title": "需要升級 SubProDao",
+    "upgrade_required_desc": "請升級到最新版 SubProDao 後重試。"
   },
   "excluded_models": {
     "trigger_summary": "已排除 {{excluded}} · {{available}} 可用",
@@ -781,7 +781,7 @@
     "remove_mapping": "刪除第 {{number}} 條別名對應",
     "title": "OAuth 模型別名",
     "model_source_loading": "正在載入模型清單…",
-    "model_source_unsupported": "目前 CLI Proxy API 版本不支援取得模型清單，仍可手動輸入。",
+    "model_source_unsupported": "目前 SubProDao 版本不支援取得模型清單，仍可手動輸入。",
     "model_source_loaded": "已載入 {{count}} 個模型，可在「原模型名稱」中下拉選擇；也可手動輸入。留空儲存將刪除該供應商記錄；開啟「保留原名」會在保留原模型名的同時新增別名。",
     "alias_name_placeholder": "原模型名稱",
     "alias_placeholder": "別名（必填）",
@@ -820,9 +820,9 @@
     "diagram_tap_hint": "觸控設備上：先點選來源模型，再點選別名即可建立映射。",
     "view_mode_diagram": "圖譜",
     "view_mode_list": "清單",
-    "upgrade_required": "目前 CLI Proxy API 版本不支援模型別名，請升級",
-    "upgrade_required_title": "需要升級 CLI Proxy API",
-    "upgrade_required_desc": "請升級到最新版 CLI Proxy API 後重試。"
+    "upgrade_required": "目前 SubProDao 版本不支援模型別名，請升級",
+    "upgrade_required_title": "需要升級 SubProDao",
+    "upgrade_required_desc": "請升級到最新版 SubProDao 後重試。"
   },
   "model_rules": {
     "section_label": "模型規則",
@@ -968,7 +968,7 @@
     "oauth_callback_required": "請先貼上完整的回調 URL。",
     "oauth_callback_success": "回調 URL 已提交，請繼續等待驗證。",
     "oauth_callback_error": "提交回調 URL 失敗:",
-    "oauth_callback_upgrade_hint": "請更新 CLI Proxy API 或檢查連線",
+    "oauth_callback_upgrade_hint": "請更新 SubProDao 或檢查連線",
     "oauth_callback_status_success": "回調 URL 已提交，等待驗證中…",
     "oauth_callback_status_error": "回調 URL 提交失敗:",
     "missing_state": "無法取得驗證狀態參數",
@@ -1896,7 +1896,7 @@
     "description_show_more": "展開描述",
     "description_show_less": "收起描述",
     "source_name": "來源：{{source}}",
-    "cli_proxy_api_source": "CLIProxyAPI 來源",
+    "cli_proxy_api_source": "SubProDao 來源",
     "refresh": "重新整理",
     "retry": "重試",
     "load_failed": "插件商店載入失敗",
@@ -1983,7 +1983,7 @@
     "models_catalog_refresh_success": "模型目錄已更新。",
     "models_catalog_refresh_failed": "模型目錄更新失敗",
     "title": "系統資訊",
-    "about_title": "CLI Proxy API Management Center",
+    "about_title": "SubProDao Console",
     "models_title": "可用模型清單",
     "models_desc": "缺新模型時，先更新模型目錄，再重新整理清單。",
     "models_loading": "正在載入可用模型…",
@@ -2053,7 +2053,7 @@
     "auth_files_count": "驗證檔案：{{count}} 個"
   },
   "footer": {
-    "api_version": "CLI Proxy API 版本",
+    "api_version": "SubProDao 版本",
     "build_date": "建置時間",
     "version": "管理中心版本"
   },
