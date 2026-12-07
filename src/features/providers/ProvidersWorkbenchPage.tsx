@@ -9,7 +9,6 @@ import { ProvidersHeader, type ProvidersHeaderSummary } from './components/Provi
 import { BrandTabs } from './components/BrandTabs';
 import { BrandPanel, type BrandPanelControls } from './components/BrandPanel';
 import { ProviderPicker } from './components/ProviderPicker';
-import { SponsorQuickStartPanel } from './components/SponsorQuickStartPanel';
 import {
   ProviderSheet,
   type ProviderSheetHandle,
@@ -23,7 +22,6 @@ import {
   partitionProviderGroups,
   selectVisibleResources,
 } from './resourceView';
-import { APIKEY_FUN_DISPLAY_NAME } from './sponsor';
 import { isSponsorPartialMutationError } from './sponsorMutationRecovery';
 import { useProviderWorkbench } from './useProviderWorkbench';
 import {
@@ -208,14 +206,7 @@ export function ProvidersWorkbenchPage({ fixedBrand }: ProvidersWorkbenchPagePro
     [groups, i18n.language, t, workbench.snapshot]
   );
 
-  const isQuickStart = fixedBrand === 'apikeyFun';
-  const quickStartResource =
-    isQuickStart && activeGroup ? (activeGroup.resources[0] ?? null) : null;
-  const headerTitle = isQuickStart
-    ? quickStartResource
-      ? APIKEY_FUN_DISPLAY_NAME
-      : t('nav.quick_start')
-    : t('providersPage.header.title');
+  const headerTitle = t('providersPage.header.title');
   const openConnectionForm = useCallback(
     (brand: ProviderBrand, fromPicker: boolean) => {
       const group = groups.find((item) => item.id === brand);
@@ -399,7 +390,7 @@ export function ProvidersWorkbenchPage({ fixedBrand }: ProvidersWorkbenchPagePro
   const header = (
     <ProvidersHeader
       title={headerTitle}
-      summary={isQuickStart ? undefined : summary}
+      summary={summary}
       isFetching={workbench.isFetching}
       onRefresh={() => void handleRefresh()}
       newLabel={fixedBrand ? undefined : t('providersPage.actions.addProvider')}
@@ -454,22 +445,6 @@ export function ProvidersWorkbenchPage({ fixedBrand }: ProvidersWorkbenchPagePro
       <div className={styles.page}>
         {header}
         {errorBanner}
-      </div>
-    );
-  }
-
-  if (isQuickStart) {
-    return (
-      <div className={styles.page}>
-        {header}
-        {errorBanner}
-        <div className={styles.quickStartStack}>
-          <SponsorQuickStartPanel
-            resource={quickStartResource}
-            workbench={workbench}
-            mutationDisabled={disableMutations}
-          />
-        </div>
       </div>
     );
   }

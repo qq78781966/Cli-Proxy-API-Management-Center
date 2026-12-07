@@ -14,7 +14,9 @@ import {
   buildProviderGroups,
   useProviderWorkbench,
 } from '@/features/providers/useProviderWorkbench';
-import { prepareSponsorWrite } from '@/features/providers/sponsorBundle';
+import { prepareSponsorWrite, buildSponsorBundle } from '@/features/providers/sponsorBundle';
+import { apiKeyFunToResource } from '@/features/providers/adapters';
+import { PROVIDER_BRAND_ORDER } from '@/features/providers/descriptors';
 
 import { getSponsorAggregationConflict } from '../src/features/providers/sponsorDefinitions';
 import type { SponsorProviderRaw } from '../src/features/providers/types';
@@ -88,11 +90,10 @@ const i18n = createInstance();
 await i18n.init({ lng: 'en', resources: { en: { translation: en } } });
 
 describe('sponsor write preflight', () => {
+  // Sponsor brands no longer appear in the Codex-only console, but the preflight
+  // still guards the write path, so keep it covered directly.
   test('rejects submissions containing an ambiguous protocol, including mixed submissions', () => {
     const config = sponsorConfig([['first'], ['second']]);
-    const groups = buildProviderGroups(config);
-    expect(groups.find((group) => group.id === 'apikeyFun')?.ambiguousProtocols).toEqual(['codex']);
-    expect(groups.find((group) => group.id === 'codex')?.nativeSections).toHaveLength(2);
     expect(() => prepareSponsorWrite('apikeyFun', config, [{ protocol: 'codex' }], i18n.t)).toThrow(
       'Multiple groups match'
     );
@@ -130,6 +131,17 @@ describe('sponsor write preflight', () => {
     );
     expect(raw.codex.map(({ config }) => config.apiKey)).toEqual(['singleton']);
   });
+
+  test('no sponsor brand is rendered as a workbench tab any more', () => {
+    // The groups still carry the sponsor bundle (the write path needs it), but
+    // the console only renders brands listed in PROVIDER_BRAND_ORDER.
+    const groups = buildProviderGroups(sponsorConfig([['codex-fixture']]));
+    const sponsorGroup = groups.find((group) => group.id === 'apikeyFun');
+    expect(sponsorGroup).toBeDefined();
+    expect(sponsorGroup!.resources).toHaveLength(1);
+    expect(PROVIDER_BRAND_ORDER).not.toContain('apikeyFun');
+    expect(PROVIDER_BRAND_ORDER).toEqual(['codex']);
+  });
 });
 
 test.each(['save', 'delete', 'toggle'] as const)(
@@ -141,9 +153,12 @@ test.each(['save', 'delete', 'toggle'] as const)(
       return null;
     }
     renderToStaticMarkup(createElement(Harness));
-    const resource = buildProviderGroups(sponsorConfig([['codex-fixture']])).find(
-      (group) => group.id === 'apikeyFun'
-    )!.resources[0];
+    // The sponsor brand no longer appears in the workbench, so build its resource
+    // from the adapters directly to keep covering the multi-protocol write path.
+    const resource = apiKeyFunToResource(
+      buildSponsorBundle('apikeyFun', sponsorConfig([['codex-fixture']]))
+    );
+    if (!resource) throw new Error('expected an apikeyFun resource');
     const form = {
       apiKey: 'fixture',
       name: '',

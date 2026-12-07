@@ -1,13 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { MemoryRouter } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
 import { createInstance } from 'i18next';
-import { OAuthPage } from '@/features/oauth/OAuthPage';
 import { OAuthFlowDialog } from '@/features/oauth/components/OAuthFlowDialog';
 import type { ProviderFlowState } from '@/features/oauth/hooks/useOAuthFlows';
-import { OAUTH_PROVIDERS, supportsManualCallback } from '@/features/oauth/providers';
+import { OAUTH_PROVIDERS } from '@/features/oauth/providers';
 import { validateDevinCallback } from '@/features/oauth/devinOAuth';
 import en from '@/i18n/locales/en.json';
 import zhCN from '@/i18n/locales/zh-CN.json';
@@ -18,19 +16,14 @@ const i18n = createInstance();
 await i18n.init({ lng: 'en', resources: { en: { translation: en } } });
 
 describe('Devin OAuth login UI', () => {
-  test('renders a gallery tile and a dialog with version and expiry guidance', () => {
-    const page = renderToStaticMarkup(
-      createElement(
-        I18nextProvider,
-        { i18n },
-        createElement(MemoryRouter, null, createElement(OAuthPage))
-      )
-    );
-    expect(page).toContain('Devin');
-    expect(page).not.toContain('auth_login.');
-
-    const devin = OAUTH_PROVIDERS.find((provider) => provider.id === 'devin');
-    expect(devin && supportsManualCallback(devin)).toBe(true);
+  test('renders a dialog with version and expiry guidance', () => {
+    // Devin is no longer offered in the SubProDao gallery, but the shared dialog
+    // component still has to render its guidance correctly for plugin providers.
+    expect(OAUTH_PROVIDERS.some((provider) => provider.id === 'devin')).toBe(false);
+    const devin = {
+      titleKey: 'auth_login.devin_oauth_title',
+      signInNoteKey: 'auth_login.devin_oauth_hint',
+    };
     const renderDialog = (state: ProviderFlowState) =>
       renderToStaticMarkup(
         createElement(
@@ -39,11 +32,11 @@ describe('Devin OAuth login UI', () => {
           createElement(OAuthFlowDialog, {
             open: true,
             providerId: 'devin',
-            heading: { title: i18n.t(devin!.titleKey), caption: 'Browser sign-in', icon: '' },
+            heading: { title: i18n.t(devin.titleKey), caption: 'Browser sign-in', icon: '' },
             state,
             text: (suffix: string) => i18n.t(`auth_login.devin_${suffix}`),
             supportsCallback: true,
-            signInNote: i18n.t(devin!.signInNoteKey!),
+            signInNote: i18n.t(devin.signInNoteKey),
             onStart: () => {},
             onCancel: () => {},
             onCallbackChange: () => {},

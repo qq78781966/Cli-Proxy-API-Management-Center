@@ -307,18 +307,15 @@ export const getProviderModelCapabilities = (brand: ProviderBrand): ProviderMode
   modalities: brand === 'openaiCompatibility',
 });
 
-export const PROVIDER_BRAND_ORDER: ProviderBrand[] = [
-  'kimi',
-  'gemini',
-  'interactions',
-  'codex',
-  'meta',
-  'xai',
-  'claude',
-  'vertex',
-  'openaiCompatibility',
-  'apikeyFun',
-  'fennoAI',
-  'qiniuCloud',
-  'aiCodeMirror',
-];
+/**
+ * Every brand the backend contract accepts, in declaration order. The data layer
+ * (`buildProviderGroups`) maps all of them so that a config round-trip never drops
+ * rows the backend still stores; this list is not what the console renders.
+ */
+export const PROVIDER_ALL_BRANDS = Object.keys(PROVIDER_DESCRIPTORS) as ProviderBrand[];
+
+/**
+ * SubProDao only manages Codex credentials. The workbench renders one tab per
+ * entry here, so narrowing this list narrows the whole provider UI.
+ */
+export const PROVIDER_BRAND_ORDER: ProviderBrand[] = ['codex'];

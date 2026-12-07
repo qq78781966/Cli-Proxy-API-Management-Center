@@ -11,7 +11,6 @@ import {
   xaiToResource,
 } from '../src/features/providers/adapters';
 import { PROVIDER_BRAND_ORDER, PROVIDER_DESCRIPTORS } from '../src/features/providers/descriptors';
-import { MODEL_DISCOVERY_BRANDS } from '../src/features/providers/sheets/forms/useModelDiscovery';
 import { buildProviderGroups } from '../src/features/providers/useProviderWorkbench';
 import { normalizeConfigResponse } from '../src/services/api/transformers';
 
@@ -28,7 +27,6 @@ const API_KEY_FAMILIES = [
     },
     websockets: false,
     baseUrlRequired: false,
-    after: 'gemini',
   },
   {
     brand: 'meta',
@@ -38,7 +36,6 @@ const API_KEY_FAMILIES = [
     model: { name: 'muse-spark-1.3', alias: 'muse-latest' },
     websockets: false,
     baseUrlRequired: false,
-    after: 'codex',
   },
   {
     brand: 'xai',
@@ -48,14 +45,13 @@ const API_KEY_FAMILIES = [
     model: { name: 'grok-4.5', alias: 'grok-latest' },
     websockets: true,
     baseUrlRequired: true,
-    after: 'meta',
   },
 ] as const;
 
 describe('api-keys provider families', () => {
   test.each(API_KEY_FAMILIES)(
-    '$brand normalizes the backend contract and exposes a workbench resource',
-    ({ brand, configKey, toResource, baseUrl, model, websockets, baseUrlRequired, after }) => {
+    '$brand normalizes the backend contract into a workbench resource',
+    ({ brand, configKey, toResource, baseUrl, model, websockets, baseUrlRequired }) => {
       const config = normalizeConfigResponse({
         'api-keys': {
           [brand]: [
@@ -106,24 +102,25 @@ describe('api-keys provider families', () => {
       expect(resource.models).toEqual([model.name]);
       expect(Boolean(resource.flags.websockets)).toBe(websockets);
       expect(resource.selector).toEqual({ brand, apiKey: `${brand}-secret`, baseUrl, index: 0 });
-      expect(
-        buildProviderGroups(config).find((group) => group.id === brand)?.resources
-      ).toHaveLength(1);
 
+      // The descriptor still has to describe the backend contract even though the
+      // console only surfaces Codex; it is what maps config rows to resources.
       const descriptor = PROVIDER_DESCRIPTORS[brand];
       expect(descriptor.baseUrlRequired).toBe(baseUrlRequired);
       expect(descriptor.supportsWebsockets).toBe(websockets);
       expect(descriptor.supportsTestModel).toBe(true);
-      expect(PROVIDER_BRAND_ORDER.indexOf(brand)).toBe(PROVIDER_BRAND_ORDER.indexOf(after) + 1);
-      expect(MODEL_DISCOVERY_BRANDS).toContain(brand);
     }
   );
 
-  test('every api-keys family the backend accepts gets a workbench tab', () => {
-    const visibleBrands = buildProviderGroups(normalizeConfigResponse({})).map((group) => group.id);
+  test('only Codex is rendered, but every family is still mapped', () => {
+    // SubProDao ships a Codex-only console: PROVIDER_BRAND_ORDER drives the tabs.
+    // buildProviderGroups still maps every accepted brand so a config round-trip
+    // never drops rows the backend keeps storing.
+    const allBrands = buildProviderGroups(normalizeConfigResponse({})).map((group) => group.id);
     for (const family of ['gemini', 'interactions', 'codex', 'meta', 'xai', 'claude', 'vertex']) {
-      expect(visibleBrands).toContain(family);
+      expect(allBrands).toContain(family);
     }
+    expect(PROVIDER_BRAND_ORDER).toEqual(['codex']);
   });
 });
 

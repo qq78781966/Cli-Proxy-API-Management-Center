@@ -1,22 +1,7 @@
 import type { BuiltInOAuthProvider } from '@/services/api';
 import { getPluginTitle, resolvePluginAssetURL } from '@/features/plugins/pluginResources';
-import {
-  KIMI_CHINESE_AFFILIATE_URL,
-  KIMI_INTERNATIONAL_AFFILIATE_URL,
-} from '@/features/providers/kimi';
 import type { PluginListEntry } from '@/types';
-import iconMeta from '@/assets/icons/meta.svg';
-import iconCopilot from '@/assets/icons/copilot.svg';
 import iconCodex from '@/assets/icons/codex.svg';
-import iconClaude from '@/assets/icons/claude.svg';
-import iconAntigravity from '@/assets/icons/antigravity.svg';
-// 赞助卡用的 App 图标版：K 与蓝点等比内缩进方块，蓝点不再顶出圆角
-import iconKimiTileBlack from '@/assets/icons/kimi-tile-black.svg';
-import iconKimiTileWhite from '@/assets/icons/kimi-tile-white.svg';
-import iconGrok from '@/assets/icons/grok.svg';
-import iconGrokDark from '@/assets/icons/grok-dark.svg';
-import iconDevin from '@/assets/icons/devin.svg';
-import iconDevinDark from '@/assets/icons/devin-dark.svg';
 
 export type ThemedIcon = string | { light: string; dark: string };
 
@@ -60,49 +45,11 @@ export interface PluginOAuthProviderCard {
 
 export type OAuthProviderCard = BuiltInOAuthProviderCard | PluginOAuthProviderCard;
 
-/** 展示顺序即数组顺序：赞助商（Kimi 两站）置首，其余沿用原有次序。 */
+/**
+ * SubProDao logs in to Codex only. The remaining built-in providers still exist
+ * on the backend, but this console deliberately does not surface them.
+ */
 export const OAUTH_PROVIDERS: BuiltInOAuthProviderCard[] = [
-  {
-    kind: 'builtin',
-    id: 'kimi',
-    label: { key: 'auth_login.kimi_oauth_name' },
-    titleKey: 'auth_login.kimi_oauth_title',
-    icon: { light: iconKimiTileBlack, dark: iconKimiTileWhite },
-    flow: 'device',
-    domain: 'kimi.com',
-    signInNoteKey: 'auth_login.kimi_oauth_hint',
-    sponsor: { signUpUrl: KIMI_CHINESE_AFFILIATE_URL, siteKey: 'auth_login.sponsor_site_china' },
-  },
-  {
-    kind: 'builtin',
-    id: 'kimi-ai',
-    label: { key: 'auth_login.kimi_ai_oauth_name' },
-    titleKey: 'auth_login.kimi_ai_oauth_title',
-    icon: { light: iconKimiTileBlack, dark: iconKimiTileWhite },
-    flow: 'device',
-    domain: 'kimi.ai',
-    signInNoteKey: 'auth_login.kimi_ai_oauth_hint',
-    sponsor: {
-      signUpUrl: KIMI_INTERNATIONAL_AFFILIATE_URL,
-      siteKey: 'auth_login.sponsor_site_international',
-    },
-  },
-  {
-    kind: 'builtin',
-    id: 'copilot',
-    label: 'GitHub Copilot',
-    titleKey: 'auth_login.copilot_oauth_title',
-    icon: iconCopilot,
-    flow: 'device',
-  },
-  {
-    kind: 'builtin',
-    id: 'meta',
-    label: 'Muse (Meta)',
-    titleKey: 'auth_login.meta_oauth_title',
-    icon: iconMeta,
-    flow: 'device',
-  },
   {
     kind: 'builtin',
     id: 'codex',
@@ -111,52 +58,12 @@ export const OAUTH_PROVIDERS: BuiltInOAuthProviderCard[] = [
     icon: iconCodex,
     flow: 'browser',
   },
-  {
-    kind: 'builtin',
-    id: 'anthropic',
-    label: 'Claude',
-    titleKey: 'auth_login.anthropic_oauth_title',
-    icon: iconClaude,
-    flow: 'browser',
-  },
-  {
-    kind: 'builtin',
-    id: 'antigravity',
-    label: 'Antigravity',
-    titleKey: 'auth_login.antigravity_oauth_title',
-    icon: iconAntigravity,
-    flow: 'browser',
-    signInNoteKey: 'auth_login.antigravity_oauth_hint',
-  },
-  {
-    kind: 'builtin',
-    id: 'xai',
-    label: 'xAI',
-    titleKey: 'auth_login.xai_oauth_title',
-    icon: { light: iconGrok, dark: iconGrokDark },
-    flow: 'browser',
-  },
-  {
-    kind: 'builtin',
-    id: 'devin',
-    label: 'Devin',
-    titleKey: 'auth_login.devin_oauth_title',
-    icon: { light: iconDevin, dark: iconDevinDark },
-    flow: 'browser',
-    signInNoteKey: 'auth_login.devin_oauth_hint',
-  },
 ];
 
 const BUILTIN_PROVIDER_IDS = new Set<string>(OAUTH_PROVIDERS.map((provider) => provider.id));
 
 /** 后端接受手动回调提交的内置提供商；插件提供商一律允许。 */
-export const CALLBACK_SUPPORTED = new Set<string>([
-  'codex',
-  'anthropic',
-  'antigravity',
-  'xai',
-  'devin',
-]);
+export const CALLBACK_SUPPORTED = new Set<string>(['codex']);
 
 export const supportsManualCallback = (provider: OAuthProviderCard): boolean =>
   provider.kind === 'plugin' || CALLBACK_SUPPORTED.has(provider.id);

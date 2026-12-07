@@ -6,11 +6,7 @@ import { I18nextProvider } from 'react-i18next';
 import { createInstance } from 'i18next';
 import en from '@/i18n/locales/en.json';
 import { OAuthFlowDialog } from '@/features/oauth/components/OAuthFlowDialog';
-import {
-  CALLBACK_SUPPORTED,
-  OAUTH_PROVIDERS,
-  supportsManualCallback,
-} from '@/features/oauth/providers';
+import { CALLBACK_SUPPORTED, OAUTH_PROVIDERS } from '@/features/oauth/providers';
 import {
   getAuthFileIcon,
   OAUTH_PROVIDER_PRESETS,
@@ -64,10 +60,10 @@ describe('Muse (Meta) provider and device OAuth', () => {
   });
 
   test('registers device-code UI but not a manual OAuth callback', () => {
-    const meta = OAUTH_PROVIDERS.find((provider) => provider.id === 'meta');
-    expect(meta).toMatchObject({ flow: 'device', label: 'Muse (Meta)' });
+    // SubProDao does not offer Meta in its gallery; the shared dialog still has
+    // to render a device-code step for any provider that uses one.
+    expect(OAUTH_PROVIDERS.some((provider) => provider.id === 'meta')).toBe(false);
     expect(CALLBACK_SUPPORTED.has('meta')).toBe(false);
-    expect(meta && supportsManualCallback(meta)).toBe(false);
 
     // 设备码步骤真实渲染：码本身 + 复制按钮，且没有回调步骤
     const markup = renderToStaticMarkup(

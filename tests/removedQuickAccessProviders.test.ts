@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { PROVIDER_BRAND_ORDER } from '../src/features/providers/descriptors';
 import { buildProviderGroups } from '../src/features/providers/useProviderWorkbench';
 import type { Config } from '../src/types';
 
@@ -7,9 +8,9 @@ const retiredEndpoints = [
   ['claudeApi', 'https://gw.claudeapi.com'],
 ] as const;
 
-describe('removed quick-access providers', () => {
+describe('retired quick-access providers', () => {
   for (const [name, baseUrl] of retiredEndpoints) {
-    test(`keeps ${baseUrl} configs editable in generic protocol groups`, () => {
+    test(`keeps ${baseUrl} configs intact while hiding them from the Codex-only console`, () => {
       const key = {
         apiKey: 'test-retired-key',
         baseUrl,
@@ -30,6 +31,9 @@ describe('removed quick-access providers', () => {
         openaiCompatibility: [openai],
       };
       const groups = buildProviderGroups(config);
+
+      // buildProviderGroups maps every accepted brand so a save never drops rows
+      // the backend still stores; PROVIDER_BRAND_ORDER is what the UI renders.
       for (const brand of ['gemini', 'codex', 'claude', 'openaiCompatibility']) {
         const resources = groups.find((group) => group.id === brand)!.resources;
         expect(resources).toHaveLength(1);
@@ -45,6 +49,7 @@ describe('removed quick-access providers', () => {
         if (brand === 'claude') expect(resource.flags.claudeCodeCliProfile).toBe(true);
       }
       expect(groups.flatMap((group) => group.resources)).toHaveLength(4);
+      expect(PROVIDER_BRAND_ORDER).toEqual(['codex']);
     });
   }
 });

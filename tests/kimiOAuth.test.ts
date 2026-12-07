@@ -43,15 +43,10 @@ describe('Kimi regional login', () => {
     }
   });
 
-  test('offers both tiles with site-specific registration links', () => {
-    const kimi = OAUTH_PROVIDERS.find((provider) => provider.id === 'kimi');
-    const kimiAi = OAUTH_PROVIDERS.find((provider) => provider.id === 'kimi-ai');
-    expect(kimi).toMatchObject({ flow: 'device', domain: 'kimi.com' });
-    expect(kimiAi).toMatchObject({ flow: 'device', domain: 'kimi.ai' });
-    expect(kimi?.sponsor?.signUpUrl).toBe(KIMI_CHINESE_AFFILIATE_URL);
-    expect(kimiAi?.sponsor?.signUpUrl).toBe(KIMI_INTERNATIONAL_AFFILIATE_URL);
-    // 赞助商：两站排在画廊最前
-    expect(OAUTH_PROVIDERS.slice(0, 2).map((provider) => provider.id)).toEqual(['kimi', 'kimi-ai']);
+  test('no longer surfaces either Kimi site in the gallery', () => {
+    // SubProDao ships a Codex-only console; the backend still accepts both
+    // provider parameters, but neither gets a tile or a referral link.
+    expect(OAUTH_PROVIDERS.map((provider) => provider.id)).toEqual(['codex']);
     expect(new URL(KIMI_CHINESE_AFFILIATE_URL).hostname).toBe('platform.kimi.com');
     expect(new URL(KIMI_INTERNATIONAL_AFFILIATE_URL).hostname).toBe('platform.kimi.ai');
   });

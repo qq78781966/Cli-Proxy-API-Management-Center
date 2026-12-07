@@ -32,7 +32,7 @@ import {
   vertexToResource,
   xaiToResource,
 } from './adapters';
-import { PROVIDER_BRAND_ORDER, PROVIDER_DESCRIPTORS } from './descriptors';
+import { PROVIDER_ALL_BRANDS, PROVIDER_DESCRIPTORS } from './descriptors';
 import { buildRuntimePolicy } from './runtimePolicy';
 import { buildModelOptions } from './modelOptions';
 import { pickProviderBehavior } from './providerBehavior';
@@ -480,7 +480,9 @@ const toggleSponsorConfig = async (
 export const buildProviderGroups = (config: Config): ProviderGroup[] => {
   const bundles = new Map<SponsorProviderBrand, ReturnType<typeof resolveSponsorBundle>>();
   const claimed = new Set<ProviderKeyConfig | OpenAIProviderConfig>();
-  for (const brand of PROVIDER_BRAND_ORDER.filter(isMultiProtocolSponsorBrand)) {
+  // Every accepted brand is mapped here, not only the ones the console renders:
+  // these groups are also the contract for round-tripping a config without loss.
+  for (const brand of PROVIDER_ALL_BRANDS.filter(isMultiProtocolSponsorBrand)) {
     const resolution = resolveSponsorBundle(brand, config);
     bundles.set(brand, resolution);
     const { bundle } = resolution;
@@ -488,7 +490,7 @@ export const buildProviderGroups = (config: Config): ProviderGroup[] => {
       for (const row of protocol) claimed.add(row.config);
     }
   }
-  return PROVIDER_BRAND_ORDER.reduce<ProviderGroup[]>((groups, brand) => {
+  return PROVIDER_ALL_BRANDS.reduce<ProviderGroup[]>((groups, brand) => {
     let resources: ProviderResource[];
     switch (brand) {
       case 'gemini':

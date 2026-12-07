@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'bun:test';
-import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
@@ -21,10 +20,6 @@ import type { ProviderFlowState } from '@/features/oauth/hooks/useOAuthFlows';
 import { resolveCallbackUrl, XAI_CALLBACK_URL } from '@/features/oauth/callbackUrl';
 import { resolveFlowView, splitAuthUrl } from '@/features/oauth/flowView';
 import { buildPluginOAuthProviderCards, OAUTH_PROVIDERS } from '@/features/oauth/providers';
-import {
-  KIMI_CHINESE_AFFILIATE_URL,
-  KIMI_INTERNATIONAL_AFFILIATE_URL,
-} from '@/features/providers/kimi';
 import type { PluginListEntry } from '@/types';
 
 describe('OAuth dialog view resolution', () => {
@@ -144,63 +139,18 @@ describe('OAuth provider gallery', () => {
           typeof provider.label === 'string' ? provider.label : i18n.t(provider.label.key);
         expect(markup).toContain(label);
       }
-      expect(markup).toContain('Vertex AI');
       expect(markup).toContain(i18n.t('siwc.bind'));
       expect(markup).not.toMatch(/auth_login\.|vertex_import\.|siwc\./);
-      // 每个磁贴都是打开对话框的按钮（提供商 + Vertex + SIWC 绑定）
-      expect(markup.match(/aria-haspopup="dialog"/g)?.length).toBe(OAUTH_PROVIDERS.length + 2);
+      // 每个磁贴都是打开对话框的按钮（提供商 + SIWC 绑定）
+      expect(markup.match(/aria-haspopup="dialog"/g)?.length).toBe(OAUTH_PROVIDERS.length + 1);
     });
   }
 
-  test('merges both Kimi sites into one sponsor card with per-site entries', async () => {
-    const i18n = createInstance();
-    await i18n.init({ lng: 'zh-CN', resources: { 'zh-CN': { translation: zhCN } } });
-    const markup = renderToStaticMarkup(
-      createElement(
-        I18nextProvider,
-        { i18n },
-        createElement(MemoryRouter, null, createElement(OAuthPage))
-      )
-    );
-    // 一张品牌卡（role=group），卡内两个站点登录入口 + 两个开放平台注册链接
-    expect(markup.match(/role="group"/g)?.length).toBe(1);
-    const card = markup.slice(markup.indexOf('role="group"'));
-    expect(card).toContain('aria-label="Kimi 国内站"');
-    expect(card).toContain('aria-label="Kimi 国际站"');
-    expect(card).toContain('>国内站</button>');
-    expect(card).toContain('>国际站</button>');
-    expect(card.match(/aria-label="注册开放平台 · Kimi /g)?.length).toBe(2);
+  test('offers Codex as the only built-in sign-in provider', () => {
+    expect(OAUTH_PROVIDERS.map((provider) => provider.id)).toEqual(['codex']);
   });
 
-  test('keeps each visible Kimi site name inside its accessible name', () => {
-    const sponsors = OAUTH_PROVIDERS.filter((provider) => provider.sponsor);
-    expect(sponsors.map((provider) => provider.id)).toEqual(['kimi', 'kimi-ai']);
-    for (const translation of Object.values(locales)) {
-      const messages = translation.auth_login as Record<string, string>;
-      for (const provider of sponsors) {
-        const nameKey = typeof provider.label === 'string' ? '' : provider.label.key;
-        const name = messages[nameKey.replace('auth_login.', '')];
-        const region = messages[provider.sponsor!.siteKey.replace('auth_login.', '')];
-        expect(region).toBeTruthy();
-        // label-in-name：语音控制说出可见文字就能命中按钮
-        expect(name.toLowerCase()).toContain(region.toLowerCase());
-      }
-    }
-  });
-
-  test('overrides per-pool animations with equal specificity under reduced motion', () => {
-    const styles = readFileSync('src/features/oauth/components/SponsorCard.module.scss', 'utf8');
-    const reducedMotionStart = styles.indexOf('@media (prefers-reduced-motion: reduce)');
-    const poolAnimationStart = styles.indexOf(".pool[data-pool='#{$name}']");
-    expect(poolAnimationStart).toBeGreaterThanOrEqual(0);
-    expect(reducedMotionStart).toBeGreaterThan(poolAnimationStart);
-    // 属性选择器与每个光池的动画规则保持同等优先级；仅 .pool 无法覆盖动画。
-    expect(styles.slice(reducedMotionStart)).toMatch(
-      /\.pool\[data-pool\]\s*,[^{}]*\{\s*animation:\s*none;/
-    );
-  });
-
-  test('keeps both Kimi registration links as safe external links', async () => {
+  test('does not advertise third-party sign-up offers', async () => {
     const i18n = createInstance();
     await i18n.init({ lng: 'en', resources: { en: { translation: en } } });
     const markup = renderToStaticMarkup(
@@ -210,12 +160,9 @@ describe('OAuth provider gallery', () => {
         createElement(MemoryRouter, null, createElement(OAuthPage))
       )
     );
-    for (const url of [KIMI_CHINESE_AFFILIATE_URL, KIMI_INTERNATIONAL_AFFILIATE_URL]) {
-      const escaped = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/&/g, '&amp;');
-      expect(markup).toMatch(
-        new RegExp(`href="${escaped}" target="_blank" rel="noopener noreferrer"`)
-      );
-    }
+    // 赞助商卡整块移除：不再有 role=group 的推广卡，也没有注册外链。
+    expect(markup).not.toContain('role="group"');
+    expect(markup).not.toContain('target="_blank"');
   });
 });
 
@@ -248,9 +195,8 @@ describe('OAuth dialog secondary text', () => {
 
   test('only providers with something non-obvious to say carry a sign-in note', () => {
     const withNotes = OAUTH_PROVIDERS.filter((provider) => provider.signInNoteKey);
-    expect(withNotes.map((provider) => provider.id).sort()).toEqual(
-      ['antigravity', 'devin', 'kimi', 'kimi-ai'].sort()
-    );
+    // Codex 的浏览器登录是自解释的，因此没有提示文案。
+    expect(withNotes.map((provider) => provider.id)).toEqual([]);
     const messages = en.auth_login as Record<string, string>;
     for (const provider of withNotes) {
       expect(messages[provider.signInNoteKey!.replace('auth_login.', '')]).toBeTruthy();
@@ -264,8 +210,8 @@ describe('OAuth dialog secondary text', () => {
     expect(plain.markup).not.toContain('oauth_hint');
     expect(plain.markup).not.toContain('data-info-tip');
 
-    const note = en.auth_login.antigravity_oauth_hint;
-    const noted = await renderEn(dialog('antigravity', waiting, { signInNote: note }));
+    const note = 'Sign in with the same Google account you use for Codex.';
+    const noted = await renderEn(dialog('codex', waiting, { signInNote: note }));
     const title = en.auth_login.step_open_auth_page;
     expect(noted.markup).toContain(`${title}</span><button type="button" data-info-tip=""`);
     expect(noted.markup).toContain(
@@ -277,11 +223,10 @@ describe('OAuth dialog secondary text', () => {
 
   test('keeps the sponsor sign-up link visible without the provider sentence', async () => {
     const { markup } = await renderEn(
-      dialog('kimi', {}, { sponsor: { url: 'https://platform.example/', label: 'Sign Up Now' } })
+      dialog('codex', {}, { sponsor: { url: 'https://platform.example/', label: 'Sign Up Now' } })
     );
     expect(markup).toContain(en.auth_login.sign_up_prompt);
     expect(markup).toContain('href="https://platform.example/"');
-    expect(markup).not.toContain('kimi_oauth_hint');
   });
 
   test('the success view relies on its actions instead of a saved-credential sentence', async () => {
