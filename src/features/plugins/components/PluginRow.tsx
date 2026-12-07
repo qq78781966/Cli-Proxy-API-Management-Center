@@ -6,7 +6,12 @@ import { IconGithub, IconPlug, IconSettings, IconTrash2 } from '@/components/ui/
 import type { PluginListEntry } from '@/types';
 import { getPluginTitle } from '../pluginResources';
 import { formatPluginVersion } from '../pluginStoreEntries';
-import { PLUGIN_STATUS_LABEL_KEY, PLUGIN_STATUS_TONE, type PluginRowStatus } from '../pluginStatus';
+import {
+  isBuiltinPlugin,
+  PLUGIN_STATUS_LABEL_KEY,
+  PLUGIN_STATUS_TONE,
+  type PluginRowStatus,
+} from '../pluginStatus';
 import styles from './PluginRow.module.scss';
 
 const TONE_CLASS = {
@@ -126,6 +131,9 @@ export function PluginRow({
   const configureLabel = t('plugin_management.edit_config');
   const repositoryLabel = t('plugin_management.open_repository');
   const deleteLabel = t('plugin_management.delete_plugin');
+  // Compiled-in plugins cannot be toggled, configured or removed from the console: the host
+  // registers them at boot and `plugins.enabled` never applies to them.
+  const builtin = isBuiltinPlugin(plugin);
 
   return (
     <article className={styles.row} data-reveal>
@@ -140,6 +148,11 @@ export function PluginRow({
             <PluginVersionChange from={update.from || version || ''} to={update.to} />
           ) : version ? (
             <span className={styles.version}>{formatPluginVersion(version)}</span>
+          ) : null}
+          {builtin ? (
+            <span className={styles.tag} title={t('plugin_management.builtin_hint')}>
+              {t('plugin_management.builtin_badge')}
+            </span>
           ) : null}
           {plugin.supportsOAuth ? (
             <span className={styles.tag}>{t('plugin_management.oauth')}</span>
@@ -174,16 +187,18 @@ export function PluginRow({
           </span>
         ) : null}
         <span className={styles.iconGroup}>
-          <button
-            type="button"
-            className={styles.iconButton}
-            onClick={onConfigure}
-            disabled={disabled}
-            title={configureLabel}
-            aria-label={configureLabel}
-          >
-            <IconSettings size={16} />
-          </button>
+          {builtin ? null : (
+            <button
+              type="button"
+              className={styles.iconButton}
+              onClick={onConfigure}
+              disabled={disabled}
+              title={configureLabel}
+              aria-label={configureLabel}
+            >
+              <IconSettings size={16} />
+            </button>
+          )}
           {github ? (
             <a
               className={styles.iconButton}
@@ -196,24 +211,28 @@ export function PluginRow({
               <IconGithub size={16} />
             </a>
           ) : null}
-          <button
-            type="button"
-            className={`${styles.iconButton} ${styles.danger}`}
-            onClick={onDelete}
-            disabled={disabled}
-            title={deleteLabel}
-            aria-label={deleteLabel}
-          >
-            <IconTrash2 size={16} />
-          </button>
+          {builtin ? null : (
+            <button
+              type="button"
+              className={`${styles.iconButton} ${styles.danger}`}
+              onClick={onDelete}
+              disabled={disabled}
+              title={deleteLabel}
+              aria-label={deleteLabel}
+            >
+              <IconTrash2 size={16} />
+            </button>
+          )}
         </span>
         <span className={styles.toggle}>
-          <ToggleSwitch
-            checked={checked}
-            onChange={onToggle}
-            disabled={disabled}
-            ariaLabel={t('plugin_management.enabled')}
-          />
+          {builtin ? null : (
+            <ToggleSwitch
+              checked={checked}
+              onChange={onToggle}
+              disabled={disabled}
+              ariaLabel={t('plugin_management.enabled')}
+            />
+          )}
         </span>
       </div>
     </article>

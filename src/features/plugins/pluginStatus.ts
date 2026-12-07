@@ -8,7 +8,13 @@ import type { PluginListEntry } from '@/types';
  * `plugins.configs.<id>.enabled` (false when the plugin has no config entry) and `registered`
  * means the plugin host currently has the plugin loaded.
  */
-export type PluginStatusKind = 'active' | 'disabled' | 'paused' | 'notRegistered' | 'inactive';
+export type PluginStatusKind =
+  | 'builtin'
+  | 'active'
+  | 'disabled'
+  | 'paused'
+  | 'notRegistered'
+  | 'inactive';
 
 /** Transient states shown in place of the derived status while a mutation is in flight. */
 export type PluginTransientStatus = 'applying' | 'removing';
@@ -17,12 +23,22 @@ export type PluginRowStatus = PluginStatusKind | PluginTransientStatus;
 
 export type PluginStatusTone = 'success' | 'muted' | 'warning' | 'pending';
 
-type PluginStatusInput = Pick<PluginListEntry, 'enabled' | 'registered' | 'effectiveEnabled'>;
+type PluginStatusInput = Pick<PluginListEntry, 'path' | 'enabled' | 'registered' | 'effectiveEnabled'>;
+
+/**
+ * A plugin compiled into the binary has no source path on disk: the host registers it before
+ * any dynamic plugin is scanned, so `plugins.enabled` never applies to it. Reported as
+ * `registered` with an empty `path`.
+ */
+export function isBuiltinPlugin(plugin: Pick<PluginListEntry, 'path' | 'registered'>): boolean {
+  return plugin.registered && !plugin.path.trim();
+}
 
 export function getPluginStatus(
   plugin: PluginStatusInput,
   pluginsEnabled: boolean
 ): PluginStatusKind {
+  if (isBuiltinPlugin(plugin)) return 'builtin';
   if (plugin.effectiveEnabled) return 'active';
   if (!plugin.enabled) return 'disabled';
   if (!pluginsEnabled) return 'paused';
@@ -33,6 +49,7 @@ export function getPluginStatus(
 }
 
 export const PLUGIN_STATUS_TONE: Record<PluginRowStatus, PluginStatusTone> = {
+  builtin: 'success',
   active: 'success',
   disabled: 'muted',
   paused: 'muted',
@@ -43,6 +60,7 @@ export const PLUGIN_STATUS_TONE: Record<PluginRowStatus, PluginStatusTone> = {
 };
 
 export const PLUGIN_STATUS_LABEL_KEY: Record<PluginRowStatus, string> = {
+  builtin: 'plugin_management.status_builtin',
   active: 'plugin_management.status_effective',
   disabled: 'plugin_management.status_disabled',
   paused: 'plugin_management.status_paused',

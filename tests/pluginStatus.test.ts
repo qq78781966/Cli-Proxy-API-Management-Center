@@ -2,16 +2,21 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import {
   getPluginStatus,
+  isBuiltinPlugin,
   PLUGIN_STATUS_LABEL_KEY,
   PLUGIN_STATUS_TONE,
   type PluginRowStatus,
 } from '../src/features/plugins/pluginStatus';
 
-const entry = (enabled: boolean, registered: boolean, effectiveEnabled: boolean) => ({
-  enabled,
-  registered,
-  effectiveEnabled,
-});
+/** A dynamically scanned plugin always has an on-disk path; built-ins have none. */
+const entry = (
+  enabled: boolean,
+  registered: boolean,
+  effectiveEnabled: boolean,
+  path = 'plugins/scanned'
+) => ({ path, enabled, registered, effectiveEnabled });
+
+const builtin = () => entry(false, true, false, '');
 
 describe('plugin row status', () => {
   test('an effective plugin is active', () => {
@@ -42,8 +47,22 @@ describe('plugin row status', () => {
     expect(getPluginStatus(entry(true, true, false), true)).toBe('inactive');
   });
 
+  test('a compiled-in plugin is built-in, not disabled', () => {
+    // Built-ins are registered before dynamic plugins are scanned and carry no path; the
+    // host never consults plugins.enabled for them, so "disabled" would be a lie.
+    expect(isBuiltinPlugin(builtin())).toBe(true);
+    expect(getPluginStatus(builtin(), false)).toBe('builtin');
+    expect(getPluginStatus(builtin(), true)).toBe('builtin');
+  });
+
+  test('a scanned plugin is not built-in even when the path is untrimmed', () => {
+    expect(isBuiltinPlugin({ path: ' plugins/scanned ', registered: true })).toBe(false);
+    expect(isBuiltinPlugin({ path: '', registered: false })).toBe(false);
+  });
+
   test('every status has a tone and a label key that resolves in English', () => {
     const statuses: PluginRowStatus[] = [
+      'builtin',
       'active',
       'disabled',
       'paused',

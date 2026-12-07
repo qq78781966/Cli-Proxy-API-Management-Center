@@ -7,7 +7,7 @@ import { useAuthStore } from '@/stores';
 import type { PluginListEntry, PluginStoreEntry } from '@/types';
 import { resolvePluginAssetURL } from './pluginResources';
 import { getPluginLogo } from './pluginLogo';
-import { getPluginStatus, type PluginRowStatus } from './pluginStatus';
+import { getPluginStatus, isBuiltinPlugin, type PluginRowStatus } from './pluginStatus';
 import { filterInstalledPlugins, filterStoreEntries } from './pluginSearch';
 import { findPluginUpdate, getStoreEntryKey, getStoreEntryTitle } from './pluginStoreEntries';
 import { useInstalledPlugins } from './hooks/useInstalledPlugins';
@@ -166,7 +166,9 @@ export function PluginsPage() {
   });
 
   const pluginsEnabled = data?.pluginsEnabled ?? store.data?.pluginsEnabled ?? true;
-  const effectiveCount = data?.plugins.filter((plugin) => plugin.effectiveEnabled).length ?? 0;
+  const effectiveCount =
+    data?.plugins.filter((plugin) => plugin.effectiveEnabled || isBuiltinPlugin(plugin)).length ?? 0;
+  const hasBuiltins = (data?.plugins ?? []).some(isBuiltinPlugin);
   const pluginsDir = data?.pluginsDir || 'plugins';
 
   return (
@@ -213,7 +215,11 @@ export function PluginsPage() {
           {!pluginsEnabled ? (
             <p className={styles.notice}>
               <IconAlertTriangle size={14} />
-              <span>{t('plugin_management.global_disabled_hint')}</span>
+              <span>
+                {hasBuiltins
+                  ? t('plugin_management.builtin_notice')
+                  : t('plugin_management.global_disabled_hint')}
+              </span>
             </p>
           ) : null}
           {restartNames.length > 0 ? (
