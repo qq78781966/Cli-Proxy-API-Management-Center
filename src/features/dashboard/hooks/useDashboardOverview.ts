@@ -171,8 +171,6 @@ export function useDashboardOverview() {
     ]);
   }, [connected, fetchConfig, loadAuthFiles, loadModels, refreshRecentRequests]);
 
-  const providerKeyCounts = useMemo(() => (config ? getProviderKeyCounts(config) : null), [config]);
-
   const { traffic, providers } = useMemo(() => {
     const accumulators = new Map<string, ProviderAccumulator>();
     const allBucketGroups: TrafficSample[] = [];
@@ -280,13 +278,10 @@ export function useDashboardOverview() {
   const counts = useMemo<DashboardCounts>(
     () => ({
       managementKeys: config ? (config.apiKeys?.length ?? 0) : null,
-      providerKeys: providerKeyCounts
-        ? Object.values(providerKeyCounts).reduce((sum, count) => sum + count, 0)
-        : null,
       credentials: authFiles ? authFiles.length : null,
       models: modelsLoading || modelsError ? null : models.length,
     }),
-    [config, providerKeyCounts, authFiles, models.length, modelsLoading, modelsError]
+    [config, authFiles, models.length, modelsLoading, modelsError]
   );
 
   return {
@@ -294,7 +289,6 @@ export function useDashboardOverview() {
     connected,
     config,
     counts,
-    providerKeyCounts,
     traffic,
     providers,
     credentials,
