@@ -112,7 +112,6 @@
   "nav": {
     "dashboard": "仪表盘",
     "quick_start": "快速开始",
-    "ai_providers": "AI 提供商",
     "auth_files": "认证文件",
     "oauth": "OAuth 登录",
     "routing": "路由编排",
@@ -132,7 +131,6 @@
   "nav_meta": {
     "dashboard": "运行总览",
     "quick_start": "快速配置",
-    "ai_providers": "上游模型路由",
     "auth_files": "Auth 文件与凭证",
     "oauth": "OAuth 授权登录",
     "routing": "优先级分层与故障转移",
@@ -154,7 +152,7 @@
     "hero_live": "实时",
     "hero_window_meta": "最近 {{window}} · 每 10 分钟一格",
     "hero_spark_label": "最近 {{window}} 的请求量",
-    "cta_manage_providers": "管理提供商",
+    "cta_manage_credentials": "管理凭证",
     "cta_inspect_logs": "查看日志",
     "stats_aria": "核心指标",
     "success_rate": "成功率",
@@ -1729,7 +1727,7 @@
     "load_failed": "读取路由失败：{{message}}",
     "retry": "重试",
     "empty_title": "还没有可调度的上游",
-    "empty_desc": "先在 AI 提供商或认证文件中添加 API Key 或 OAuth 凭证。",
+    "empty_desc": "先在认证文件中添加 API Key 或 OAuth 凭证。",
     "entry": "请求进入",
     "model_placeholder": "所有模型（输入模型名预览路由）",
     "models_loading": "正在读取模型 {{done}}/{{total}}",

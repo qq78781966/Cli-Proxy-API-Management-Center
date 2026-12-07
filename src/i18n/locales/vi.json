@@ -112,7 +112,6 @@
   "nav": {
     "dashboard": "Bảng điều khiển",
     "quick_start": "Bắt đầu nhanh",
-    "ai_providers": "AI Provider",
     "auth_files": "File xác thực",
     "oauth": "Đăng nhập OAuth",
     "routing": "Định tuyến",
@@ -132,7 +131,6 @@
   "nav_meta": {
     "dashboard": "Tổng quan vận hành",
     "quick_start": "Thiết lập APIKEY.FUN",
-    "ai_providers": "Định tuyến model upstream",
     "auth_files": "File xác thực & credential",
     "oauth": "Ủy quyền OAuth",
     "routing": "Tầng ưu tiên và chuyển đổi dự phòng",
@@ -154,7 +152,7 @@
     "hero_live": "Trực tiếp",
     "hero_window_meta": "Cửa sổ trượt {{window}} · bucket 10 phút",
     "hero_spark_label": "Lưu lượng yêu cầu trong {{window}} vừa qua",
-    "cta_manage_providers": "Quản lý provider",
+    "cta_manage_credentials": "Quản lý credential",
     "cta_inspect_logs": "Kiểm tra log",
     "stats_aria": "Chỉ số chính",
     "success_rate": "Tỷ lệ thành công",
@@ -1681,7 +1679,7 @@
     "load_failed": "Không tải được định tuyến: {{message}}",
     "retry": "Thử lại",
     "empty_title": "Chưa có gì để định tuyến",
-    "empty_desc": "Hãy thêm API key hoặc thông tin xác thực OAuth trong Nhà cung cấp AI hoặc Tệp xác thực trước.",
+    "empty_desc": "Hãy thêm API key hoặc thông tin xác thực OAuth trong Tệp xác thực trước.",
     "entry": "Yêu cầu vào",
     "model_placeholder": "Tất cả mô hình (nhập tên mô hình để xem trước tuyến)",
     "models_loading": "Đang tải mô hình {{done}}/{{total}}",

@@ -112,7 +112,6 @@
   "nav": {
     "dashboard": "대시보드",
     "quick_start": "빠른 시작",
-    "ai_providers": "AI 공급자",
     "auth_files": "인증 파일",
     "oauth": "OAuth 로그인",
     "routing": "라우팅",
@@ -132,7 +131,6 @@
   "nav_meta": {
     "dashboard": "운영 개요",
     "quick_start": "APIKEY.FUN 설정",
-    "ai_providers": "업스트림 모델 라우팅",
     "auth_files": "인증 파일 및 자격 증명",
     "oauth": "OAuth 권한 부여",
     "routing": "우선순위 계층과 장애 조치",
@@ -154,7 +152,7 @@
     "hero_live": "실시간",
     "hero_window_meta": "롤링 {{window}} 윈도우 · 10분 단위 버킷",
     "hero_spark_label": "최근 {{window}} 동안의 요청량",
-    "cta_manage_providers": "공급자 관리",
+    "cta_manage_credentials": "자격 증명 관리",
     "cta_inspect_logs": "로그 확인",
     "stats_aria": "주요 지표",
     "success_rate": "성공률",
@@ -1736,7 +1734,7 @@
     "load_failed": "라우팅을 불러오지 못했습니다: {{message}}",
     "retry": "다시 시도",
     "empty_title": "아직 라우팅할 대상이 없습니다",
-    "empty_desc": "먼저 AI 제공자 또는 인증 파일에서 API 키나 OAuth 자격 증명을 추가하세요.",
+    "empty_desc": "먼저 인증 파일에서 API 키나 OAuth 자격 증명을 추가하세요.",
     "entry": "요청 유입",
     "model_placeholder": "모든 모델(모델명을 입력해 경로 미리보기)",
     "models_loading": "모델 불러오는 중 {{done}}/{{total}}",

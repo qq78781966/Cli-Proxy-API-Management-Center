@@ -112,7 +112,6 @@
   "nav": {
     "dashboard": "儀表板",
     "quick_start": "快速開始",
-    "ai_providers": "AI 供應商",
     "auth_files": "驗證檔案",
     "oauth": "OAuth 登入",
     "routing": "路由編排",
@@ -132,7 +131,6 @@
   "nav_meta": {
     "dashboard": "運行總覽",
     "quick_start": "APIKEY.FUN 快速設定",
-    "ai_providers": "上游模型路由",
     "auth_files": "Auth 檔案與憑證",
     "oauth": "OAuth 授權登入",
     "routing": "優先級分層與故障轉移",
@@ -154,7 +152,7 @@
     "hero_live": "即時",
     "hero_window_meta": "最近 {{window}} · 每 10 分鐘一格",
     "hero_spark_label": "最近 {{window}} 的請求量",
-    "cta_manage_providers": "管理供應商",
+    "cta_manage_credentials": "管理憑證",
     "cta_inspect_logs": "檢視日誌",
     "stats_aria": "核心指標",
     "success_rate": "成功率",
@@ -1729,7 +1727,7 @@
     "load_failed": "讀取路由失敗：{{message}}",
     "retry": "重試",
     "empty_title": "尚無可調度的上游",
-    "empty_desc": "請先在 AI 供應商或驗證檔案中新增 API Key 或 OAuth 憑證。",
+    "empty_desc": "請先在驗證檔案中新增 API Key 或 OAuth 憑證。",
     "entry": "請求進入",
     "model_placeholder": "所有模型（輸入模型名稱預覽路由）",
     "models_loading": "正在讀取模型 {{done}}/{{total}}",

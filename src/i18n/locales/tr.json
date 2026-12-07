@@ -112,7 +112,6 @@
   "nav": {
     "dashboard": "Pano",
     "quick_start": "Hızlı Başlangıç",
-    "ai_providers": "AI Sağlayıcıları",
     "auth_files": "Kimlik Dosyaları",
     "oauth": "OAuth Girişi",
     "routing": "Yönlendirme",
@@ -132,7 +131,6 @@
   "nav_meta": {
     "dashboard": "İşletim Özeti",
     "quick_start": "APIKEY.FUN Kurulumu",
-    "ai_providers": "Yukarı Akış Model Yönlendirmesi",
     "auth_files": "Kimlik Dosyaları ve Kimlik Bilgileri",
     "oauth": "OAuth Yetkilendirmesi",
     "routing": "Öncelik katmanları ve yük devretme",
@@ -154,7 +152,7 @@
     "hero_live": "Canlı",
     "hero_window_meta": "Kayan {{window}} Penceresi · 10 Dakikalık Dilimler",
     "hero_spark_label": "Son {{window}} İçindeki İstek Hacmi",
-    "cta_manage_providers": "Sağlayıcıları Yönet",
+    "cta_manage_credentials": "Kimlik Bilgilerini Yönet",
     "cta_inspect_logs": "Günlükleri İncele",
     "stats_aria": "Temel Ölçüler",
     "success_rate": "Başarı Oranı",
@@ -1736,7 +1734,7 @@
     "load_failed": "Yönlendirme yüklenemedi: {{message}}",
     "retry": "Yeniden dene",
     "empty_title": "Henüz yönlendirilecek bir şey yok",
-    "empty_desc": "Önce AI Sağlayıcıları veya Kimlik Dosyaları bölümünden bir API anahtarı ya da OAuth kimliği ekleyin.",
+    "empty_desc": "Önce Kimlik Dosyaları bölümünden bir API anahtarı ya da OAuth kimliği ekleyin.",
     "entry": "Gelen istek",
     "model_placeholder": "Tüm modeller (rotayı önizlemek için model adı yazın)",
     "models_loading": "Modeller yükleniyor {{done}}/{{total}}",
