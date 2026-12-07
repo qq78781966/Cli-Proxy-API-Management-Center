@@ -53,9 +53,14 @@ describe('quota ui state', () => {
 
   test('writing one preference preserves the other', () => {
     writeQuotaUiState({ sortMode: 'soonest' });
-    writeQuotaUiState({ tab: 'kimi' });
+    writeQuotaUiState({ tab: 'all' });
 
-    expect(readQuotaUiState()).toEqual({ tab: 'kimi', sortMode: 'soonest' });
+    expect(readQuotaUiState()).toEqual({ tab: 'all', sortMode: 'soonest' });
+  });
+
+  test('drops a tab that a previous build offered but this one does not', () => {
+    storage.setItem(KEY, JSON.stringify({ tab: 'kimi', sortMode: 'soonest' }));
+    expect(readQuotaUiState()).toEqual({ tab: undefined, sortMode: 'soonest' });
   });
 
   test('rejects values that are not part of the current contract', () => {

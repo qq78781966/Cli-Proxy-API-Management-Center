@@ -37,6 +37,7 @@ import {
   QUOTA_STACKED_COLUMNS,
   QUOTA_SORT_MODES,
   QUOTA_TAB_ORDER,
+  QUOTA_VISIBLE_PROVIDERS,
   type QuotaSortMode,
   type QuotaTabId,
 } from './constants';
@@ -63,7 +64,7 @@ import { useQuotaBatchLoader } from './hooks/useQuotaBatchLoader';
 import { readQuotaUiState, writeQuotaUiState } from './uiState';
 import styles from './QuotaPage.module.scss';
 
-const TAB_IDS: string[] = ['all', ...QUOTA_TAB_ORDER];
+const TAB_IDS: string[] = ['all', ...QUOTA_VISIBLE_PROVIDERS];
 const SKELETON_CARD_COUNT = 6;
 
 /**

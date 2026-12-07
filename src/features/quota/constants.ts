@@ -1,6 +1,13 @@
 import type { QuotaProviderType } from './providers/types';
 
-/** tab 顺序 = 旧页五分区的纵向顺序，'全部' tab 下卡片也按此分组排列。 */
+/**
+ * Every provider the quota layer knows how to classify, in canonical order.
+ *
+ * This is the data-layer contract: `classifyQuotaFiles` walks it so that any
+ * credential the backend can report still lands in a bucket. Never trim it —
+ * dropping an entry here makes those credentials silently disappear from the
+ * page instead of just hiding a tab.
+ */
 export const QUOTA_TAB_ORDER: readonly QuotaProviderType[] = [
   'claude',
   'antigravity',
@@ -12,6 +19,15 @@ export const QUOTA_TAB_ORDER: readonly QuotaProviderType[] = [
   'meta',
   'plugin',
 ];
+
+/**
+ * Providers the SubProDao console actually surfaces.
+ *
+ * UI-only: drives the tab strip. The data layer keeps classifying all of
+ * `QUOTA_TAB_ORDER`, so a Codex-only product never drops rows it cannot
+ * render — a plugin-advertised quota card still reaches the "all" tab.
+ */
+export const QUOTA_VISIBLE_PROVIDERS: readonly QuotaProviderType[] = ['codex'];
 
 export type QuotaTabId = 'all' | QuotaProviderType;
 

@@ -1,5 +1,10 @@
 import { describe, expect, test } from 'bun:test';
-import { QUOTA_PAGE_SIZE } from '@/features/quota/constants';
+import {
+  QUOTA_PAGE_SIZE,
+  QUOTA_TAB_ORDER,
+  QUOTA_VISIBLE_PROVIDERS,
+} from '@/features/quota/constants';
+import { isQuotaTabId } from '@/features/quota/uiState';
 import {
   buildTabCounts,
   canRefreshQuotaAfterList,
@@ -84,6 +89,42 @@ describe('buildTabCounts', () => {
       copilot: 0,
       plugin: 0,
     });
+  });
+});
+
+describe('quota tab visibility', () => {
+  // The console is Codex-only, but classification must stay complete: trimming
+  // QUOTA_TAB_ORDER instead of QUOTA_VISIBLE_PROVIDERS would silently drop rows
+  // from the "all" tab rather than just hiding a tab.
+  test('classifies every provider even though only Codex tabs render', () => {
+    const entries = classifyQuotaFiles(FILES);
+    expect(entries.map((entry) => entry.type)).toContain('claude');
+    expect(entries.map((entry) => entry.type)).toContain('xai');
+    expect(entries.map((entry) => entry.type)).toContain('kimi');
+  });
+
+  test('surfaces only the providers the console still renders', () => {
+    expect([...QUOTA_VISIBLE_PROVIDERS]).toEqual(['codex']);
+    for (const hidden of [
+      'claude',
+      'antigravity',
+      'xai',
+      'kimi',
+      'devin',
+      'copilot',
+      'meta',
+      'plugin',
+    ]) {
+      expect(QUOTA_VISIBLE_PROVIDERS).not.toContain(hidden as never);
+      expect(QUOTA_TAB_ORDER).toContain(hidden as never);
+    }
+  });
+
+  test('rejects a tab restored from a build that still showed other providers', () => {
+    expect(isQuotaTabId('codex')).toBe(true);
+    expect(isQuotaTabId('all')).toBe(true);
+    expect(isQuotaTabId('claude')).toBe(false);
+    expect(isQuotaTabId('antigravity')).toBe(false);
   });
 });
 
