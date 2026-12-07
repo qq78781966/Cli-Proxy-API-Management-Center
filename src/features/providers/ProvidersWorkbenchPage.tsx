@@ -24,6 +24,7 @@ import {
 } from './resourceView';
 import { isSponsorPartialMutationError } from './sponsorMutationRecovery';
 import { useProviderWorkbench } from './useProviderWorkbench';
+import { PROVIDER_BRAND_ORDER } from './descriptors';
 import {
   getProviderFilterState,
   readProvidersWorkbenchUiState,
@@ -104,12 +105,22 @@ export function ProvidersWorkbenchPage({ fixedBrand }: ProvidersWorkbenchPagePro
   );
 
   const allGroups = useMemo(() => workbench.snapshot?.groups ?? [], [workbench.snapshot]);
+  // The catalogue advertises only the brands this product offers, but a brand
+  // that already holds credentials still renders: hiding it would leave rows in
+  // the config that the console can neither show nor delete.
+  const visibleGroups = useMemo(() => {
+    const offered = new Set<ProviderBrand>(PROVIDER_BRAND_ORDER);
+    return allGroups.filter(
+      (group) =>
+        offered.has(group.id) || group.resources.length > 0 || Boolean(group.nativeSections?.length)
+    );
+  }, [allGroups]);
   const groups = useMemo(
     () =>
       fixedBrand
-        ? allGroups.filter((group) => group.id === fixedBrand)
-        : allGroups.filter((group) => group.id !== 'apikeyFun'),
-    [allGroups, fixedBrand]
+        ? visibleGroups.filter((group) => group.id === fixedBrand)
+        : visibleGroups.filter((group) => group.id !== 'apikeyFun'),
+    [visibleGroups, fixedBrand]
   );
   // Every brand stays in the strip (regular providers first, quick-connect partners after).
   const stripGroups = useMemo(() => {
