@@ -60,6 +60,18 @@ describe('plugin row status', () => {
     expect(isBuiltinPlugin({ path: '', registered: false })).toBe(false);
   });
 
+  test('built-in plugin copy lives under plugin_management', () => {
+    // These keys are rendered directly by the row and the page banner; a misplaced key shows up
+    // as a raw "plugin_management.builtin_badge" in the UI, which locale parity cannot catch
+    // because every locale can be wrong in the same way.
+    const messages = JSON.parse(
+      readFileSync(new URL('../src/i18n/locales/en.json', import.meta.url), 'utf8')
+    ) as { plugin_management: Record<string, unknown> };
+    for (const key of ['status_builtin', 'builtin_badge', 'builtin_hint', 'builtin_notice']) {
+      expect(typeof messages.plugin_management[key]).toBe('string');
+    }
+  });
+
   test('every status has a tone and a label key that resolves in English', () => {
     const statuses: PluginRowStatus[] = [
       'builtin',
