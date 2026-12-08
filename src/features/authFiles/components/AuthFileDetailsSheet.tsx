@@ -206,6 +206,7 @@ export function AuthFileDetailsSheet(props: AuthFileDetailsSheetProps) {
                     label={t('auth_files.proxy_url_label')}
                     value={editor.proxyUrl}
                     placeholder={t('auth_files.proxy_url_placeholder')}
+                    error={editor.proxyUrlError ?? undefined}
                     disabled={disableControls || editor.saving || !editor.json}
                     onChange={(e) => onChange('proxyUrl', e.target.value)}
                   />

@@ -422,7 +422,8 @@
 }
 
 .metaPriority,
-.metaWeight {
+.metaWeight,
+.metaProxy {
   display: inline-flex;
   align-items: baseline;
   gap: 4px;
@@ -444,6 +445,31 @@
   color: var(--primary-active);
   background: var(--primary-10);
   border-color: var(--primary-30);
+}
+
+/* 出口代理：有值时用主色轻底强调「走独立出口」，与权重徽标区分开。 */
+.metaProxy {
+  color: var(--text-secondary);
+  background: var(--primary-8);
+  border-color: var(--primary-30);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.metaProxyValue {
+  @include text-ellipsis;
+
+  max-width: 26ch;
+}
+
+/* 未设置态：虚线中性描边 + 更浅的字色，仍然可见但明显弱于有值态。 */
+.metaPriorityUnset,
+.metaProxyDirect {
+  color: var(--text-tertiary);
+  background: transparent;
+  border-color: color-mix(in srgb, var(--text-quaternary) 22%, transparent);
+  border-style: dashed;
+  font-weight: 600;
 }
 
 .metaMetricLabel {

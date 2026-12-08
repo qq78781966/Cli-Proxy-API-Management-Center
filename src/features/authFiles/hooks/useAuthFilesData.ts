@@ -9,7 +9,7 @@ import {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import { apiClient, authFilesApi } from '@/services/api';
-import type { AuthFileRefreshResult } from '@/services/api/authFiles';
+import type { AuthFileFieldsPatch, AuthFileRefreshResult } from '@/services/api/authFiles';
 import { notifyAuthFilesChanged } from '@/features/authFiles/authFilesEvents';
 import {
   createAuthFileRefreshPending,
@@ -23,6 +23,12 @@ import {
   toggleAuthFileStatus,
   type AuthFileStatusDeps,
 } from '@/features/authFiles/statusActions';
+import {
+  batchPatchAuthFileFields,
+  createAuthFileFieldPending,
+  type AuthFileFieldDeps,
+  type AuthFileFieldFailure,
+} from '@/features/authFiles/fieldActions';
 import { useNotificationStore } from '@/stores';
 import type { AuthFileItem } from '@/types';
 import { formatFileSize } from '@/utils/format';
@@ -75,6 +81,17 @@ export type UseAuthFilesDataResult = {
   batchDownload: (names: string[]) => Promise<void>;
   batchSetStatus: (names: string[], enabled: boolean) => Promise<void>;
   batchDelete: (names: string[]) => void;
+  batchFieldsUpdating: boolean;
+  /** Per-credential field writes still in flight, keyed by refresh key. */
+  fieldsUpdating: Record<string, boolean>;
+  batchPatchFields: (
+    names: string[],
+    fields: AuthFileFieldsPatch,
+    optimistic: (file: AuthFileItem) => AuthFileItem
+  ) => Promise<void>;
+  /** Per-file failures from the last batch field edit, for the result list. */
+  batchFieldFailures: AuthFileFieldFailure[];
+  clearBatchFieldFailures: () => void;
 };
 
 export function useAuthFilesData(options?: UseAuthFilesDataOptions): UseAuthFilesDataResult {
@@ -97,6 +114,10 @@ export function useAuthFilesData(options?: UseAuthFilesDataOptions): UseAuthFile
   const closeRefreshResults = useCallback(() => setRefreshResults(null), []);
   const [cooldownResetting, setCooldownResetting] = useState<Record<string, boolean>>({});
   const [batchStatusUpdating, setBatchStatusUpdating] = useState(false);
+  const [fieldsUpdating, setFieldsUpdating] = useState<Record<string, boolean>>({});
+  const [batchFieldsUpdating, setBatchFieldsUpdating] = useState(false);
+  const [batchFieldFailures, setBatchFieldFailures] = useState<AuthFileFieldFailure[]>([]);
+  const clearBatchFieldFailures = useCallback(() => setBatchFieldFailures([]), []);
   const [selectedFiles, setSelectedFiles] = useState<Set<string>>(new Set());
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -104,6 +125,7 @@ export function useAuthFilesData(options?: UseAuthFilesDataOptions): UseAuthFile
   const refreshPendingRef = useRef(createAuthFileRefreshPending());
   const cooldownResetPendingRef = useRef<Set<string>>(new Set());
   const statusPendingRef = useRef(createAuthFileStatusPending());
+  const fieldPendingRef = useRef(createAuthFileFieldPending());
   /** 列表请求代号：变更操作会使在途响应过期，防止旧轮询复活已删/已改文件。 */
   const loadRequestIdRef = useRef(0);
   const invalidateInFlightLoads = useCallback(() => {
@@ -489,6 +511,20 @@ export function useAuthFilesData(options?: UseAuthFilesDataOptions): UseAuthFile
     [invalidateInFlightLoads, showNotification, t]
   );
 
+  const fieldDeps = useMemo<AuthFileFieldDeps>(
+    () => ({
+      patchFields: (name, fields) => authFilesApi.patchFields(name, fields),
+      getConnectionRevision: () => apiClient.getConnectionRevision(),
+      setFiles,
+      setFieldsUpdating,
+      setBatchFieldsUpdating,
+      invalidateInFlightLoads,
+      showNotification,
+      t,
+    }),
+    [invalidateInFlightLoads, showNotification, t]
+  );
+
   const handleStatusToggle = useCallback(
     (item: AuthFileItem, enabled: boolean) =>
       toggleAuthFileStatus(statusDeps, statusPendingRef.current, item, enabled),
@@ -505,6 +541,24 @@ export function useAuthFilesData(options?: UseAuthFilesDataOptions): UseAuthFile
         enabled
       ),
     [deselectAll, files, statusDeps]
+  );
+
+  const batchPatchFields = useCallback(
+    (
+      names: string[],
+      fields: AuthFileFieldsPatch,
+      optimistic: (file: AuthFileItem) => AuthFileItem
+    ) =>
+      batchPatchAuthFileFields(
+        fieldDeps,
+        fieldPendingRef.current,
+        files,
+        names,
+        fields,
+        optimistic,
+        setBatchFieldFailures
+      ),
+    [fieldDeps, files]
   );
 
   const batchDownload = useCallback(
@@ -608,5 +662,10 @@ export function useAuthFilesData(options?: UseAuthFilesDataOptions): UseAuthFile
     batchDownload,
     batchSetStatus,
     batchDelete,
+    batchFieldsUpdating,
+    fieldsUpdating,
+    batchPatchFields,
+    batchFieldFailures,
+    clearBatchFieldFailures,
   };
 }

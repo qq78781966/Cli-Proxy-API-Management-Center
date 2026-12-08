@@ -26,6 +26,8 @@ export type BatchActionBarProps = {
   onEnable: () => void;
   onDisable: () => void;
   onDelete: () => void;
+  /** Opens the batch proxy/priority editor. */
+  onEditFields: () => void;
 };
 
 /**
@@ -49,6 +51,7 @@ export function BatchActionBar(props: BatchActionBarProps) {
     onEnable,
     onDisable,
     onDelete,
+    onEditFields,
   } = props;
   const { t } = useTranslation();
 
@@ -183,6 +186,14 @@ export function BatchActionBar(props: BatchActionBarProps) {
           </Button>
         </div>
         <div className={styles.right}>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={onEditFields}
+            disabled={disableControls || selectionCount === 0}
+          >
+            {t('auth_files.batch_fields_button')}
+          </Button>
           <Button
             variant="secondary"
             size="sm"

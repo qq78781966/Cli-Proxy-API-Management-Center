@@ -1,0 +1,97 @@
+/* Batch credential field editor. Two independent sections, each opt-in, because
+ * "unchanged" must stay distinguishable from "clear" for both fields. */
+
+.subtitle {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-color);
+
+  &:first-of-type {
+    border-top: none;
+    padding-top: 0;
+  }
+}
+
+.sectionLabel {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.pool {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.poolTitle {
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+
+.poolList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.poolChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px dashed var(--border-color);
+  border-radius: $radius-full;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: $font-mono;
+  font-size: 11px;
+  transition:
+    border-color var(--dur-hover) var(--ease-out-strong),
+    color var(--dur-hover) var(--ease-out-strong);
+
+  &:hover:not(:disabled) {
+    border-color: var(--primary-30);
+    color: var(--text-primary);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.poolChipLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.poolChipCount {
+  flex-shrink: 0;
+  padding: 0 4px;
+  border-radius: $radius-full;
+  background: var(--primary-8);
+  color: var(--text-tertiary);
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.pinHint {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 1.5;
+}

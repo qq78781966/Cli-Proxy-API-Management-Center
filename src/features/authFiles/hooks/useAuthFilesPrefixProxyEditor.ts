@@ -32,6 +32,7 @@ import {
   validateCredentialWeightText,
   type CredentialWeightError,
 } from '@/utils/credentialWeight';
+import { checkLoginProxyUrl } from '@/features/oauth/loginProxy';
 
 type AuthFileHeaders = Record<string, string>;
 type AuthFileHeadersErrorKey =
@@ -41,7 +42,9 @@ type AuthFileHeadersErrorKey =
 type AuthFileContentErrorKey =
   'auth_files.prefix_proxy_invalid_json' | 'auth_files.prefix_proxy_html_challenge';
 type AuthFileWeightErrorKey = 'auth_files.weight_invalid_integer' | 'auth_files.weight_invalid_max';
-type AuthFileEditorErrorKey = AuthFileHeadersErrorKey | AuthFileWeightErrorKey;
+type AuthFileProxyErrorKey = 'auth_files.proxy_url_invalid';
+type AuthFileEditorErrorKey =
+  AuthFileHeadersErrorKey | AuthFileWeightErrorKey | AuthFileProxyErrorKey;
 
 export type PrefixProxyEditorField =
   | CredentialPolicyField
@@ -73,6 +76,7 @@ export type PrefixProxyEditorState = {
   providerKey: string;
   prefix: string;
   proxyUrl: string;
+  proxyUrlError: string | null;
   priority: string;
   weight: string;
   weightError: string | null;
@@ -152,6 +156,17 @@ const credentialWeightErrorKey = (error: CredentialWeightError): AuthFileWeightE
 
 const normalizeTextField = (value: unknown): string =>
   typeof value === 'string' ? value.trim() : '';
+
+/**
+ * Validates the credential `proxy_url` with the backend rules. An empty value is
+ * how the operator drops the per-credential proxy and inherits the global setting,
+ * so it stays valid; everything else must be a dialable proxy URL.
+ */
+const validateProxyUrlText = (value: string): AuthFileProxyErrorKey | null => {
+  const check = checkLoginProxyUrl(value);
+  if (check.kind === 'empty' || check.kind === 'valid') return null;
+  return 'auth_files.proxy_url_invalid';
+};
 
 const normalizeExcludedModels = (value: unknown): string[] => {
   if (!Array.isArray(value)) return [];
@@ -303,6 +318,11 @@ export const buildAuthFileFieldsPatch = (
   const originalProxyURL = normalizeTextField(original.proxy_url);
   const nextProxyURL = editor.proxyUrl.trim();
   if (nextProxyURL !== originalProxyURL) {
+    // Defense in depth: the field-level check already blocks invalid input, but a
+    // caller that builds a patch directly must not be able to persist a proxy the
+    // credential can never dial through.
+    const proxyError = validateProxyUrlText(nextProxyURL);
+    if (proxyError) throw new Error(resolveError(proxyError));
     patch.proxy_url = nextProxyURL;
   }
 
@@ -495,6 +515,7 @@ export function useAuthFilesPrefixProxyEditor(
   const hasBlockingValidationError = Boolean(
     (prefixProxyEditor?.headersTouched && prefixProxyEditor.headersError) ||
     prefixProxyEditor?.weightError ||
+    prefixProxyEditor?.proxyUrlError ||
     credentialPolicyError(prefixProxyEditor?.policy)
   );
   const prefixProxyUpdatedText =
@@ -543,6 +564,7 @@ export function useAuthFilesPrefixProxyEditor(
       providerKey: fileProviderKey,
       prefix: '',
       proxyUrl: '',
+      proxyUrlError: null,
       priority: '',
       weight: '',
       weightError: null,
@@ -631,6 +653,7 @@ export function useAuthFilesPrefixProxyEditor(
           providerKey,
           prefix,
           proxyUrl,
+          proxyUrlError: null,
           priority: priority !== undefined ? String(priority) : '',
           weight: weight !== undefined ? String(weight) : '',
           weightError: null,
@@ -681,7 +704,18 @@ export function useAuthFilesPrefixProxyEditor(
         };
       }
       if (field === 'prefix') return { ...prev, prefix: String(value) };
-      if (field === 'proxyUrl') return { ...prev, proxyUrl: String(value) };
+      if (field === 'proxyUrl') {
+        const proxyUrl = String(value);
+        // Same rules the backend enforces on proxy_url. An invalid value used to be
+        // written to the auth file, which took the credential out of rotation because
+        // its egress guard could never dial. Catch it before it leaves the browser.
+        const errorKey = validateProxyUrlText(proxyUrl);
+        return {
+          ...prev,
+          proxyUrl,
+          proxyUrlError: errorKey ? t(errorKey) : null,
+        };
+      }
       if (field === 'priority') return { ...prev, priority: String(value) };
       if (field === 'weight') {
         const weight = String(value);

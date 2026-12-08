@@ -82,6 +82,12 @@ export interface AuthFileItem {
   lastRefresh?: string | number;
   modified?: number;
   priority?: number;
+  /**
+   * Per-credential egress proxy, e.g. `socks5h://user:pass@host:port`.
+   * Absent means the credential inherits the global proxy setting. Never render
+   * the userinfo portion verbatim; use `maskProxyUrl` from the authFiles feature.
+   */
+  proxyUrl?: string;
   weight?: number;
   note?: string;
   success?: unknown;

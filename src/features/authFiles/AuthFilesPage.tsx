@@ -31,6 +31,8 @@ import { AuthFileRefreshResults } from '@/features/authFiles/components/AuthFile
 import { AuthFileModelsModal } from '@/features/authFiles/components/AuthFileModelsModal';
 import { AuthFilesToolbar } from '@/features/authFiles/components/AuthFilesToolbar';
 import { BatchActionBar } from '@/features/authFiles/components/BatchActionBar';
+import { BatchFieldsDialog } from '@/features/authFiles/components/BatchFieldsDialog';
+import { BatchFieldFailuresDialog } from '@/features/authFiles/components/BatchFieldFailuresDialog';
 import { ModelRulesEntry } from '@/features/authFiles/components/ModelRulesEntry';
 import { ProviderTabs } from '@/features/authFiles/components/ProviderTabs';
 import { VaultHeader } from '@/features/authFiles/components/VaultHeader';
@@ -94,6 +96,7 @@ export function AuthFilesPage() {
     null
   );
   const closeRecovery = useCallback(() => setRecoveryTarget(null), []);
+  const [batchFieldsOpen, setBatchFieldsOpen] = useState(false);
   const [filter, setFilter] = useState<'all' | string>('all');
   const [statusFilterMode, setStatusFilterMode] = useState<AuthFilesStatusFilterMode>('all');
   const [layout, setLayout] = useState<CardLayout>('even');
@@ -145,6 +148,7 @@ export function AuthFilesPage() {
     deleting,
     deletingAll,
     statusUpdating,
+    fieldsUpdating,
     manualRefreshing,
     refreshingAllCredentials,
     refreshResults,
@@ -168,6 +172,10 @@ export function AuthFilesPage() {
     batchDownload,
     batchSetStatus,
     batchDelete,
+    batchFieldsUpdating,
+    batchPatchFields,
+    batchFieldFailures,
+    clearBatchFieldFailures,
   } = useAuthFilesData({ onFilesMutated: invalidateDerivedCaches });
 
   const recoveryFile =
@@ -471,9 +479,23 @@ export function AuthFilesPage() {
     () =>
       files.some(
         (file) =>
-          selectedFiles.has(file.name) && statusUpdating[getAuthFileRefreshKey(file)] === true
+          selectedFiles.has(file.name) &&
+          (statusUpdating[getAuthFileRefreshKey(file)] === true ||
+            fieldsUpdating[getAuthFileRefreshKey(file)] === true)
       ),
-    [files, selectedFiles, statusUpdating]
+    [files, selectedFiles, statusUpdating, fieldsUpdating]
+  );
+  /**
+   * One busy map for the cards: a credential being enabled/disabled and one
+   * receiving a batch field write both have to lock the same per-card controls,
+   * and the cards only take one map.
+   */
+  const cardUpdating = useMemo(
+    () =>
+      Object.keys(fieldsUpdating).length === 0
+        ? statusUpdating
+        : { ...statusUpdating, ...fieldsUpdating },
+    [statusUpdating, fieldsUpdating]
   );
   const batchStatusButtonsDisabled =
     disableControls ||
@@ -573,7 +595,7 @@ export function AuthFilesPage() {
       resolvedTheme={resolvedTheme}
       disableControls={disableControls}
       deleting={deleting}
-      statusUpdating={statusUpdating}
+      statusUpdating={cardUpdating}
       manualRefreshing={manualRefreshing}
       cooldownResetting={cooldownResetting}
       quotaFilterType={activeQuotaFilter}
@@ -799,6 +821,20 @@ export function AuthFilesPage() {
         onChange={handlePrefixProxyChange}
       />
 
+      <BatchFieldsDialog
+        open={batchFieldsOpen}
+        files={files}
+        selectedNames={selectedNames}
+        busy={batchFieldsUpdating}
+        onClose={() => setBatchFieldsOpen(false)}
+        onApply={(fields, optimistic) => {
+          setBatchFieldsOpen(false);
+          void batchPatchFields(selectedNames, fields, optimistic);
+        }}
+      />
+
+      <BatchFieldFailuresDialog failures={batchFieldFailures} onClose={clearBatchFieldFailures} />
+
       <BatchActionBar
         selectionCount={selectionCount}
         selectablePageCount={selectablePageItems.length}
@@ -809,6 +845,7 @@ export function AuthFilesPage() {
         onSelectFiltered={() => selectAllVisible(sorted)}
         onInvertPage={() => invertVisibleSelection(pageItems)}
         onDeselectAll={deselectAll}
+        onEditFields={() => setBatchFieldsOpen(true)}
         onDownload={() => void batchDownload(selectedNames)}
         onEnable={() => batchSetStatus(selectedNames, true)}
         onDisable={() => batchSetStatus(selectedNames, false)}

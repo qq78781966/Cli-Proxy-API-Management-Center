@@ -22,6 +22,7 @@ const makeEditor = (json: Record<string, unknown>, weight: string): PrefixProxyE
   providerKey: 'codex',
   prefix: '',
   proxyUrl: '',
+  proxyUrlError: null,
   priority: '',
   weight,
   weightError: null,
@@ -65,10 +66,16 @@ describe('auth-file SIWC toggle', () => {
   test('enables SIWC and ignores untouched, unchanged, or non-Codex state', () => {
     const editor = { ...makeEditor({}, ''), useSiwc: true, useSiwcTouched: true };
     expect(buildAuthFileFieldsPatch(editor, resolveError)).toEqual({ use_siwc: true });
-    expect(buildAuthFileFieldsPatch({ ...editor, useSiwcTouched: false }, resolveError)).toEqual({});
+    expect(buildAuthFileFieldsPatch({ ...editor, useSiwcTouched: false }, resolveError)).toEqual(
+      {}
+    );
     expect(buildAuthFileFieldsPatch({ ...editor, useSiwc: false }, resolveError)).toEqual({});
-    expect(buildAuthFileFieldsPatch({ ...editor, providerKey: 'claude' }, resolveError)).toEqual({});
-    expect(buildAuthFileFieldsPatch({ ...editor, json: { use_siwc: true } }, resolveError)).toEqual({});
+    expect(buildAuthFileFieldsPatch({ ...editor, providerKey: 'claude' }, resolveError)).toEqual(
+      {}
+    );
+    expect(buildAuthFileFieldsPatch({ ...editor, json: { use_siwc: true } }, resolveError)).toEqual(
+      {}
+    );
   });
 });
 
@@ -130,9 +137,9 @@ describe('auth-file disable cooling patch', () => {
   });
 
   test('does not patch an untouched or unchanged override', () => {
-    expect(buildAuthFileFieldsPatch(makeEditor({ disable_cooling: true }, ''), resolveError)).toEqual(
-      {}
-    );
+    expect(
+      buildAuthFileFieldsPatch(makeEditor({ disable_cooling: true }, ''), resolveError)
+    ).toEqual({});
     expect(
       buildAuthFileFieldsPatch(
         {
@@ -143,6 +150,55 @@ describe('auth-file disable cooling patch', () => {
         resolveError
       )
     ).toEqual({});
+  });
+});
+
+describe('auth-file proxy_url patch', () => {
+  test('writes a dialable proxy and trims surrounding whitespace', () => {
+    const editor = {
+      ...makeEditor({}, ''),
+      proxyUrl: '  socks5h://user:pass@146.70.72.18:10016  ',
+    };
+
+    expect(buildAuthFileFieldsPatch(editor, resolveError)).toEqual({
+      proxy_url: 'socks5h://user:pass@146.70.72.18:10016',
+    });
+  });
+
+  test('clears the per-credential proxy so the credential inherits the global setting', () => {
+    const editor = {
+      ...makeEditor({ proxy_url: 'socks5h://user:pass@146.70.72.18:10016' }, ''),
+      proxyUrl: '',
+    };
+
+    expect(buildAuthFileFieldsPatch(editor, resolveError)).toEqual({ proxy_url: '' });
+  });
+
+  test('rejects malformed values before PATCH instead of persisting them', () => {
+    // The backend does enforce this too, but the drawer must not depend on a round
+    // trip to tell the operator: an undialable proxy takes the credential out of
+    // rotation, so a silent 400 after Save would be the wrong feedback.
+    for (const proxyUrl of [
+      'socks5h://146.70.72.18',
+      'ftp://146.70.72.18:10016',
+      '146.70.72.18:10016',
+      'socks5h://h:1/path',
+    ]) {
+      expect(() =>
+        buildAuthFileFieldsPatch({ ...makeEditor({}, ''), proxyUrl }, resolveError)
+      ).toThrow('auth_files.proxy_url_invalid');
+    }
+  });
+
+  test('leaves an unchanged or unset proxy out of the patch', () => {
+    const stored = { proxy_url: 'socks5h://user:pass@146.70.72.18:10016' };
+    expect(
+      buildAuthFileFieldsPatch(
+        { ...makeEditor(stored, ''), proxyUrl: stored.proxy_url },
+        resolveError
+      )
+    ).toEqual({});
+    expect(buildAuthFileFieldsPatch(makeEditor({}, ''), resolveError)).toEqual({});
   });
 });
 

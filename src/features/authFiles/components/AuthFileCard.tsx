@@ -38,6 +38,7 @@ import { needsRecoverySignIn, recoverySignInLabel } from '../recoveryValue';
 import { AuthFileCooldownSection } from './AuthFileCooldownSection';
 import { getSiwcBindingStatus, supportsSiwcBinding } from '@/features/oauth/siwcBinding';
 import { SiwcStatusBadge } from '@/features/oauth/components/SiwcStatusBadge';
+import { maskProxyUrl } from '@/features/oauth/loginProxy';
 import styles from './AuthFileCard.module.scss';
 
 export type AuthFileCardProps = {
@@ -119,7 +120,17 @@ export function AuthFileCard(props: AuthFileCardProps) {
   const showStatusWarning = Boolean(rawStatusMessage && hasStatusWarning && !needsSignIn);
 
   const priorityValue = Number.isSafeInteger(file.priority) ? file.priority : undefined;
+  // The backend treats 0 and a missing value alike: no explicit priority, so the default tier
+  // applies. Negative values are meaningful, so only 0 collapses into the unset state.
+  const hasPriority = priorityValue !== undefined && priorityValue !== 0;
   const weightValue = Number.isSafeInteger(file.weight) ? file.weight : undefined;
+  // Never render the raw proxy URL: it may carry credentials. maskProxyUrl keeps scheme+host:port.
+  const proxyUrlValue = typeof file.proxyUrl === 'string' ? file.proxyUrl.trim() : '';
+  // The badge is a compact pill on a card that already repeats the scheme everywhere, and the
+  // exit port is what actually distinguishes one pool member from another. Drop the scheme so
+  // host:port survives the ellipsis; the full masked URL stays in the tooltip.
+  const maskedProxyUrl = proxyUrlValue ? maskProxyUrl(proxyUrlValue) : '';
+  const compactProxyUrl = maskedProxyUrl.replace(/^[a-z0-9+.-]+:\/\//i, '');
   const noteValue = typeof file.note === 'string' ? file.note.trim() : '';
   // Lead with account identity and use the file name as secondary text.
   const identity = deriveAuthFileIdentity(file);
@@ -254,17 +265,16 @@ export function AuthFileCard(props: AuthFileCardProps) {
           ·
         </span>
         <span title={t('auth_files.file_modified')}>{formatModified(file)}</span>
-        {priorityValue !== undefined && (
-          <>
-            <span className={styles.metaDivider} aria-hidden="true">
-              ·
-            </span>
-            <span className={styles.metaPriority} title={t('auth_files.priority_hint')}>
-              <span className={styles.metaMetricLabel}>{t('auth_files.priority_display')}</span>
-              <span>{priorityValue}</span>
-            </span>
-          </>
-        )}
+        <span className={styles.metaDivider} aria-hidden="true">
+          ·
+        </span>
+        <span
+          className={`${styles.metaPriority} ${hasPriority ? '' : styles.metaPriorityUnset}`}
+          title={hasPriority ? t('auth_files.priority_hint') : t('auth_files.priority_unset_hint')}
+        >
+          <span className={styles.metaMetricLabel}>{t('auth_files.priority_display')}</span>
+          <span>{hasPriority ? priorityValue : t('auth_files.priority_unset')}</span>
+        </span>
         {weightValue !== undefined && (
           <>
             <span className={styles.metaDivider} aria-hidden="true">
@@ -276,6 +286,22 @@ export function AuthFileCard(props: AuthFileCardProps) {
             </span>
           </>
         )}
+        <span className={styles.metaDivider} aria-hidden="true">
+          ·
+        </span>
+        <span
+          className={`${styles.metaProxy} ${proxyUrlValue ? '' : styles.metaProxyDirect}`}
+          title={
+            proxyUrlValue
+              ? `${maskedProxyUrl} · ${t('auth_files.proxy_egress_hint')}`
+              : t('auth_files.proxy_egress_direct_hint')
+          }
+        >
+          <span className={styles.metaMetricLabel}>{t('auth_files.proxy_egress_label')}</span>
+          <span className={styles.metaProxyValue}>
+            {proxyUrlValue ? compactProxyUrl : t('auth_files.proxy_egress_direct')}
+          </span>
+        </span>
       </div>
 
       {supportsSiwcBinding(file) && (

@@ -306,6 +306,7 @@ const normalizeAuthFileEntry = (
   const projectId = readTextField(entry, 'project_id');
   const modified = readDateField(entry);
   const priority = readIntegerField(entry['priority']);
+  const proxyUrl = readTextField(entry, 'proxy_url') || readTextField(entry, 'proxyUrl');
   const weight = readIntegerField(entry['weight']);
   const supportsQuota = readBooleanField(entry['supports_quota'] ?? entry.supportsQuota);
   const quotaProvider =
@@ -336,6 +337,7 @@ const normalizeAuthFileEntry = (
     ...(statusMessage ? { statusMessage } : {}),
     ...(modified > 0 ? { modified } : {}),
     priority,
+    proxyUrl: proxyUrl || undefined,
     weight,
     ...(note ? { note } : {}),
     ...(email ? { email } : {}),
